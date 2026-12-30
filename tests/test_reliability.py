@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from epitext import kappa, krippendorff_alpha, pairwise_kappa
+from epitext import kappa, krippendorff_alpha, pairwise_kappa, stability
 
 LABELS = Path(__file__).parent / "fixtures" / "labels.csv"
 
@@ -66,3 +66,10 @@ def test_undefined_cases_are_rejected():
         kappa([1, None], [None, 1])
     with pytest.raises(ValueError, match="every label is the same"):
         krippendorff_alpha(pd.DataFrame({"r1": [1, 1], "r2": [1, 1]}))
+
+
+def test_stability_counts_texts_labeled_the_same_every_time():
+    runs = pd.DataFrame({"run1": [1, 0, 0, 1], "run2": [1, 0, 1, None], "run3": [1, 0, 0, 1]})
+    result = stability(runs)  # the last text is missing a run, so it is left out
+    assert (result.n, result.runs) == (3, 3)
+    assert result.unanimous == pytest.approx(2 / 3)

@@ -5,7 +5,7 @@ from importlib.metadata import version
 from epitext.calibration import calibration_check
 from epitext.prevalence import prevalence, prevalence_ratio
 from epitext.rater import OllamaRater, label_texts
-from epitext.reliability import kappa, krippendorff_alpha, pairwise_kappa
+from epitext.reliability import kappa, krippendorff_alpha, pairwise_kappa, stability
 
 __version__ = version("epitext")
 __all__ = [
@@ -17,4 +17,5 @@ __all__ = [
     "pairwise_kappa",
     "prevalence",
     "prevalence_ratio",
+    "stability",
 ]

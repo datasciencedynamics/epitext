@@ -4,6 +4,7 @@ Rater reliability: do different raters give the same texts the same labels?
 kappa               two raters: Cohen's kappa with a bootstrap 95% interval
 pairwise_kappa      three or more raters: kappa for every pair
 krippendorff_alpha  any number of raters: one overall agreement score
+stability           one rater, several runs: does it repeat its own labels?
 
 Labels can be 0/1 or categories such as "early" and "late".
 """
@@ -13,6 +14,8 @@ from typing import NamedTuple
 
 import numpy as np
 import pandas as pd
+
+from epitext.prevalence import prevalence
 
 
 class Agreement(NamedTuple):
@@ -28,6 +31,14 @@ class Alpha(NamedTuple):
     ci_low: float
     ci_high: float
     n: int
+
+
+class Stability(NamedTuple):
+    unanimous: float
+    ci_low: float
+    ci_high: float
+    n: int
+    runs: int
 
 
 def _kappa_from_table(table):
@@ -120,3 +131,17 @@ def krippendorff_alpha(ratings, n_boot=2000, seed=42):
     boots = [compute(rng.integers(0, n, n)) for _ in range(n_boot)]
     lo, hi = np.nanpercentile(boots, [2.5, 97.5])
     return Alpha(float(compute(np.arange(n))), float(lo), float(hi), n)
+
+
+def stability(ratings):
+    """Share of texts that got the same label in every run of one rater.
+
+    ratings: DataFrame with one row per text and one column per run. Texts
+    missing a label in any run are left out. For an outcome that is rare, read
+    this next to krippendorff_alpha: labeling everything 0 is also "stable".
+    """
+    if ratings.shape[1] < 2:
+        raise ValueError("ratings needs at least two run columns")
+    complete = ratings.dropna()
+    same = prevalence((complete.nunique(axis=1) == 1).astype(int))
+    return Stability(same.rate, same.ci_low, same.ci_high, same.n, ratings.shape[1])
