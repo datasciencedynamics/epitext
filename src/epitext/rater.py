@@ -2,15 +2,18 @@
 LLM rater: label texts with a language model that follows a written codebook.
 
 OllamaRater   one local model with fixed settings, run through Ollama
+OpenAIRater   one model behind any OpenAI-compatible API, hosted or local
 label_texts   label a table of texts, saving after each one so it can resume
 
 Any object with a `settings` dict and a `label(system, text, schema)` method can
-take OllamaRater's place, so other providers can be added the same way.
+be used as a rater, so other providers can be added the same way.
 """
 
 import csv
 import hashlib
 import json
+import os
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -87,8 +90,89 @@ class OllamaRater:
         return json.loads(reply["message"]["content"])
 
 
+class OpenAIRater:
+    """A model behind any OpenAI-compatible API (OpenAI, vLLM, LM Studio, ...).
+
+    Texts are sent to base_url. If that is not your own machine, make sure you
+    are allowed to share them, and expect to pay for each call.
+
+    The API key is read from the environment variable named by api_key_env. It is
+    never saved. temperature and seed are sent only if you set them, because some
+    models reject them; when they are not set, "default" is recorded.
+
+    extra: other request settings, for example {"reasoning_effort": "low"}.
+
+    Text length is not checked here, because an API does not report its limit.
+    For a local Ollama model use OllamaRater, which refuses texts that may not fit.
+    """
+
+    def __init__(self, model, base_url="https://api.openai.com/v1",
+                 api_key_env="OPENAI_API_KEY", temperature=None, seed=None,
+                 extra=None, timeout=300, retries=5):
+        self.url = base_url.rstrip("/") + "/chat/completions"
+        self.timeout, self.retries = timeout, retries
+        self.key = os.environ.get(api_key_env, "")
+        local = any(h in base_url for h in ("://localhost", "://127.0.0.1"))
+        if not self.key and not local:
+            raise RaterUnavailable(f"no API key found; set the {api_key_env} environment variable")
+        self.options = dict(extra or {})
+        if temperature is not None:
+            self.options["temperature"] = float(temperature)
+        if seed is not None:
+            self.options["seed"] = int(seed)
+        self.settings = {
+            "model": model,
+            "base_url": base_url,
+            "temperature": "default" if temperature is None else float(temperature),
+            "seed": "default" if seed is None else int(seed),
+            "extra": json.dumps(extra or {}, sort_keys=True),
+        }
+
+    def _request(self, body):
+        headers = {"Content-Type": "application/json", "Authorization": f"Bearer {self.key}"}
+        request = urllib.request.Request(self.url, json.dumps(body).encode(), headers)
+        for attempt in range(self.retries + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as err:
+                message = f"API error {err.code}: {err.read().decode(errors='replace')[:300]}"
+                if err.code in (401, 402, 403, 404) or "insufficient_quota" in message:
+                    raise RaterUnavailable(message) from err  # every text would fail
+                busy = err.code == 429 or err.code >= 500
+                if not busy or attempt == self.retries:
+                    raise ValueError(message) from err
+            except urllib.error.URLError as err:
+                raise RaterUnavailable(f"cannot reach {self.url}: {err.reason}") from err
+            except TimeoutError as err:
+                raise ValueError(f"no answer within {self.timeout} seconds") from err
+            time.sleep(2**attempt)  # the server is busy: wait 1, 2, 4, 8... seconds
+
+    def label(self, system, text, schema):
+        # Strict JSON output needs a type for every field and no extra keys.
+        fields = {
+            name: {"type": "string" if isinstance(f["enum"][0], str) else "integer", **f}
+            for name, f in schema["properties"].items()
+        }
+        strict = {**schema, "properties": fields, "additionalProperties": False}
+        reply = self._request({
+            "model": self.settings["model"],
+            "messages": [{"role": "system", "content": system},
+                         {"role": "user", "content": f"TEXT:\n{text}"}],
+            "response_format": {"type": "json_schema", "json_schema": {
+                "name": "labels", "strict": True, "schema": strict}},
+            **self.options,
+        })
+        choice = reply["choices"][0]
+        if choice.get("finish_reason") != "stop":
+            raise ValueError(f"answer did not finish ({choice.get('finish_reason')})")
+        if not choice["message"].get("content"):
+            raise ValueError(f"no answer: {choice['message'].get('refusal') or 'empty reply'}")
+        return json.loads(choice["message"]["content"])
+
+
 def label_texts(texts, rater, codebook, fields, output_file,
-                id_col="id", text_col="text", progress_every=25):
+                id_col="id", text_col="text", progress_every=25, max_failures=10):
     """Label every row of a DataFrame and save the labels to a CSV.
 
     fields: the labels to fill in and their allowed values, for example
@@ -98,6 +182,9 @@ def label_texts(texts, rater, codebook, fields, output_file,
     made it. Rerunning continues where the last run stopped and retries failures.
     A file made with a different model, settings, codebook or fields is refused,
     so one file always holds one rater. Returns the labels as a DataFrame.
+
+    Stops after max_failures failures in a row, since that usually means a wrong
+    setting and every further call could cost money. Labels already made are kept.
     """
     output_file = Path(output_file)
     if texts[id_col].duplicated().any():
@@ -127,7 +214,7 @@ def label_texts(texts, rater, codebook, fields, output_file,
     todo = texts[~texts[id_col].astype(str).isin(done)]
     print(f"{len(done):,} already labeled, {len(todo):,} to go")
     output_file.parent.mkdir(parents=True, exist_ok=True)
-    failed = 0
+    failed = in_a_row = 0
     with open(output_file, "a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, columns)
         if f.tell() == 0:
@@ -143,8 +230,13 @@ def label_texts(texts, rater, codebook, fields, output_file,
                         raise ValueError(f"{name} = {value!r} is not an allowed value")
             except (ValueError, KeyError, TypeError) as err:
                 failed += 1
+                in_a_row += 1
                 print(f"  {text_id} failed: {err}")
+                if in_a_row >= max_failures:
+                    raise RaterUnavailable(f"stopped after {in_a_row} failures in a row; "
+                                           f"last error: {err}") from err
                 continue
+            in_a_row = 0
             writer.writerow({id_col: text_id, **row, **settings})
             f.flush()
             if i % progress_every == 0:

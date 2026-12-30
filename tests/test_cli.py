@@ -54,3 +54,19 @@ def test_mistakes_give_one_clear_line(args):
     assert out.exit_code == 1
     assert "Error:" in out.output
     assert "Traceback" not in out.output
+
+
+def test_stability_compares_runs(tmp_path):
+    for seed, labels in enumerate([[1, 0, 0, 1], [1, 0, 1, 1], [1, 0, 0, 1]], 1):
+        pd.DataFrame({"id": list("abcd"), "y": labels, "seed": seed}).to_csv(
+            tmp_path / f"{seed}.csv", index=False)
+    files = [tmp_path / f"{n}.csv" for n in (1, 2, 3)]
+    out = run("stability", *files, "--field", "y")
+    assert out.exit_code == 0, out.output
+    assert "all 3 runs for 75.0%" in out.output and "n = 4" in out.output
+
+    out = run("stability", files[0], files[0], "--field", "y")
+    assert out.exit_code == 1
+    (tmp_path / "copy.csv").write_text(files[0].read_text())
+    out = run("stability", files[0], tmp_path / "copy.csv", "--field", "y")
+    assert out.exit_code == 1 and "same seed" in out.output

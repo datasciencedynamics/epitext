@@ -59,7 +59,31 @@ You need three files:
 epitext label texts.csv --codebook codebook.md --fields fields.json --output labels.csv
 ```
 
-Each label is saved as it is made, with the exact model and settings, so you can stop and rerun the same command to continue. Texts are sent only to your local Ollama server.
+Each label is saved as it is made, with the exact model and settings, so you can stop and rerun the same command to continue. By default, texts go only to Ollama on your own computer.
+
+### Check that the labels are repeatable
+
+An LLM can label the same text differently each time. In one test, a local model at its default temperature got a clear case wrong 2 times in 10, and never at temperature 0. `epitext` uses temperature 0 for local models. Some hosted models do not let you set it, so measure how much their labels move:
+
+```bash
+for seed in 1 2 3; do
+    epitext label texts.csv --codebook codebook.md --fields fields.json \
+        --temperature 1 --seed $seed --output run_$seed.csv
+done
+epitext stability run_1.csv run_2.csv run_3.csv --field pvps
+```
+
+### Use another provider
+
+Any OpenAI-compatible API works, hosted or local (OpenAI, vLLM, LM Studio and others):
+
+```bash
+export OPENAI_API_KEY=...
+epitext label texts.csv --codebook codebook.md --fields fields.json --output labels.csv \
+    --model MODEL_NAME --base-url https://api.openai.com/v1
+```
+
+**This sends every text to that provider and may cost money.** Do not send patient data unless you have approval. Your key is read from the environment and never saved. Labeling stops after 10 failures in a row, so a wrong setting cannot run up a bill.
 
 ## Estimate prevalence in a full corpus
 
@@ -87,7 +111,7 @@ kappa(df["pvps_a"], df["pvps_b"])                 # agreement between two raters
 | function | what it does |
 |---|---|
 | `prevalence`, `prevalence_ratio` | rates with intervals, and keyword rate divided by definition rate |
-| `OllamaRater`, `label_texts` | label texts with a local LLM |
+| `OllamaRater`, `OpenAIRater`, `label_texts` | label texts with a local or hosted LLM |
 | `kappa`, `pairwise_kappa`, `krippendorff_alpha` | agreement between raters |
 | `stability` | does one rater repeat its own labels? |
 | `distill` | train a classifier on the labels |

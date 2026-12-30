@@ -3,7 +3,8 @@ Command line for epitext. Each command wraps the functions of the same module.
 
     epitext compare     keyword rate vs. definition rate
     epitext agree       agreement between raters
-    epitext label       label texts with a local LLM
+    epitext stability   does one rater repeat its own labels?
+    epitext label       label texts with an LLM, local or hosted
     epitext distill     train a classifier and estimate prevalence in a corpus
 """
 
@@ -17,8 +18,9 @@ import typer
 from epitext.calibration import calibration_by_group, corpus_prevalence
 from epitext.distill import distill as train
 from epitext.prevalence import prevalence, prevalence_ratio
-from epitext.rater import OllamaRater, RaterUnavailable, label_texts
+from epitext.rater import OllamaRater, OpenAIRater, RaterUnavailable, label_texts
 from epitext.reliability import krippendorff_alpha, pairwise_kappa
+from epitext.reliability import stability as repeat_rate
 
 app = typer.Typer(add_completion=False, no_args_is_help=True,
                   help="Measure how common a clinical outcome is in free text.")
@@ -92,21 +94,64 @@ def agree(
 
 @app.command()
 @clean_errors
+def stability(
+    files: list[Path] = typer.Argument(..., help="Two or more label files, one per run."),
+    field: str = typer.Option(..., help="The label to check."),
+    id_col: str = typer.Option("id"),
+):
+    """Check whether one rater gives the same labels when it runs again.
+
+    Make each run with 'epitext label', using a different --seed and --output
+    and a --temperature above 0.
+    """
+    if len(files) < 2:
+        raise ValueError("give at least two label files")
+    runs, seeds = {}, []
+    for file in files:
+        df = read(file, [id_col, field])
+        if df[id_col].duplicated().any():
+            raise ValueError(f"{file} has the same {id_col} more than once")
+        runs[str(file)] = df.set_index(id_col)[field]
+        seeds += df["seed"].astype(str).unique().tolist() if "seed" in df else []
+    if len(set(seeds)) < len(seeds) and "default" not in seeds:
+        raise ValueError("two of these files used the same seed, so they are not separate runs")
+    ratings = pd.DataFrame(runs)
+    s = repeat_rate(ratings)
+    typer.echo(f"{field}: same label in all {s.runs} runs for {s.unanimous:.1%} of texts "
+               f"({s.ci_low:.1%} to {s.ci_high:.1%}), n = {s.n:,}")
+    a = krippendorff_alpha(ratings)
+    typer.echo(f"alpha {a.value:.3f} ({a.ci_low:.3f} to {a.ci_high:.3f})")
+
+
+@app.command()
+@clean_errors
 def label(
     file: Path = typer.Argument(..., help="CSV or Parquet with one row per text."),
     codebook: Path = typer.Option(..., help="Text or Markdown file with the definition."),
     fields: Path = typer.Option(..., help='JSON file of labels and values, e.g. {"pvps": [0, 1]}.'),
     output: Path = typer.Option(..., help="CSV to write; rerun to continue."),
-    model: str = typer.Option("qwen3.5:9b", help="Ollama model name."),
-    temperature: float = typer.Option(0.0),
-    seed: int = typer.Option(1),
-    num_ctx: int = typer.Option(8192, help="Context window in tokens."),
+    model: str = typer.Option("qwen3.5:9b", help="Model name."),
+    temperature: float = typer.Option(None, help="Default: 0 for Ollama, the model's own for an API."),
+    seed: int = typer.Option(None, help="Default: 1 for Ollama, not sent to an API."),
+    num_ctx: int = typer.Option(8192, help="Context window in tokens (Ollama only)."),
+    base_url: str = typer.Option(None, help="Use this OpenAI-compatible API instead of Ollama."),
+    api_key_env: str = typer.Option("OPENAI_API_KEY", help="Environment variable with the API key."),
+    extra: str = typer.Option(None, help='More API settings as JSON, e.g. {"reasoning_effort": "low"}.'),
     id_col: str = typer.Option("id"),
     text_col: str = typer.Option("text"),
 ):
-    """Label texts with a local LLM that follows your codebook."""
+    """Label texts with an LLM that follows your codebook.
+
+    Runs on your own computer through Ollama, unless you give --base-url. With
+    --base-url, every text is sent to that address.
+    """
     df = read(file, [id_col, text_col])
-    rater = OllamaRater(model, temperature=temperature, seed=seed, num_ctx=num_ctx)
+    if base_url:
+        rater = OpenAIRater(model, base_url, api_key_env, temperature, seed,
+                            json.loads(extra) if extra else None)
+    else:
+        rater = OllamaRater(model, 0.0 if temperature is None else temperature,
+                            1 if seed is None else seed, num_ctx)
     label_texts(df, rater, codebook.read_text(encoding="utf-8"),
                 json.loads(fields.read_text(encoding="utf-8")), output, id_col, text_col)
 

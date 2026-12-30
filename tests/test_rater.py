@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import pandas as pd
 import pytest
 
-from epitext import OllamaRater, label_texts
+from epitext import OllamaRater, OpenAIRater, label_texts
 from epitext.rater import RaterUnavailable
 
 FIELDS = {"stage": ["early", "late"], "pvps": [0, 1]}
@@ -110,3 +110,77 @@ def test_missing_model_or_server_gives_a_clear_error(server):
         OllamaRater("other:1b", url=server[0])
     with pytest.raises(RaterUnavailable, match="cannot reach"):
         OllamaRater("tiny:1b", url="http://127.0.0.1:9")
+
+
+@pytest.fixture
+def api():
+    """A stand-in for an OpenAI-compatible API. `replies` sets what it returns."""
+    seen, replies = [], []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            seen.append((self.headers["Authorization"], body))
+            answer = {"choices": [{"finish_reason": "stop", "message": {
+                "content": '{"stage": "early", "pvps": 0}'}}]}
+            status, reply = replies.pop(0) if replies else (200, answer)
+            self.send_response(status)
+            self.end_headers()
+            self.wfile.write(json.dumps(reply).encode())
+
+        def log_message(self, *args):
+            pass
+
+    httpd = HTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{httpd.server_port}/v1", seen, replies
+    httpd.shutdown()
+    httpd.server_close()
+
+
+def test_api_rater_sends_only_what_was_set_and_never_saves_the_key(api, tmp_path, monkeypatch):
+    url, seen, _ = api
+    monkeypatch.setenv("MY_KEY", "secret-123")
+    rater = OpenAIRater("m", url, api_key_env="MY_KEY", extra={"reasoning_effort": "low"})
+    file = tmp_path / "x.csv"
+    label_texts(TEXTS, rater, "codebook", FIELDS, file)
+    out = label_texts(TEXTS, rater, "codebook", FIELDS, file)  # resumes cleanly
+    auth, body = seen[0]
+    assert len(seen) == 3
+    assert auth == "Bearer secret-123"
+    assert "temperature" not in body and "seed" not in body
+    assert body["reasoning_effort"] == "low"
+    assert body["response_format"]["json_schema"]["schema"]["additionalProperties"] is False
+    assert set(out["temperature"]) == {"default"}
+    assert "secret-123" not in file.read_text()
+
+
+def test_api_rater_waits_and_retries_when_the_server_is_busy(api, monkeypatch):
+    url, seen, replies = api
+    monkeypatch.setattr("epitext.rater.time.sleep", lambda seconds: None)
+    replies += [(429, {}), (503, {})]
+    schema = {"properties": {"pvps": {"enum": [0, 1]}}}
+    assert OpenAIRater("m", url).label("codebook", "text", schema)["pvps"] == 0
+    assert len(seen) == 3
+
+
+def test_api_rater_stops_at_once_on_a_bad_key(api, tmp_path):
+    url, seen, replies = api
+    replies += [(401, {"error": "bad key"})]
+    with pytest.raises(RaterUnavailable, match="401"):
+        label_texts(TEXTS, OpenAIRater("m", url), "codebook", FIELDS, tmp_path / "x.csv")
+    assert len(seen) == 1
+
+
+def test_missing_api_key_gives_a_clear_error(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    with pytest.raises(RaterUnavailable, match="OPENAI_API_KEY"):
+        OpenAIRater("m")
+
+
+def test_labeling_stops_after_repeated_failures(tmp_path):
+    many = pd.DataFrame({"id": range(50), "text": ["same"] * 50})
+    rater = FakeRater({"same": {"stage": "wrong", "pvps": 0}})
+    with pytest.raises(RaterUnavailable, match="10 failures in a row"):
+        label_texts(many, rater, "codebook", FIELDS, tmp_path / "x.csv")
+    assert len(rater.calls) == 10
