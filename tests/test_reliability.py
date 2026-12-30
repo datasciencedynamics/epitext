@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from epitext import kappa, krippendorff_alpha, pairwise_kappa, stability
+from epitext import accuracy, kappa, krippendorff_alpha, pairwise_kappa, stability
 
 LABELS = Path(__file__).parent / "fixtures" / "labels.csv"
 
@@ -73,3 +73,13 @@ def test_stability_counts_texts_labeled_the_same_every_time():
     result = stability(runs)  # the last text is missing a run, so it is left out
     assert (result.n, result.runs) == (3, 3)
     assert result.unanimous == pytest.approx(2 / 3)
+
+
+def test_accuracy_against_a_reference():
+    #            3 cases, 2 found     5 non-cases, 1 false alarm
+    result = accuracy([1, 1, 0, 1, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0, 0])
+    assert (result.sensitivity.positives, result.sensitivity.n) == (2, 3)
+    assert (result.specificity.positives, result.specificity.n) == (4, 5)
+    assert (result.ppv.positives, result.ppv.n) == (2, 3)
+    with pytest.raises(ValueError, match="both cases and non-cases"):
+        accuracy([1, 0], [1, 1])

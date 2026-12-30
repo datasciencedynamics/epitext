@@ -113,12 +113,13 @@ kappa(df["pvps_a"], df["pvps_b"])                 # agreement between two raters
 | `prevalence`, `prevalence_ratio` | rates with intervals, and keyword rate divided by definition rate |
 | `OllamaRater`, `OpenAIRater`, `label_texts` | label texts with a local or hosted LLM |
 | `kappa`, `pairwise_kappa`, `krippendorff_alpha` | agreement between raters |
+| `accuracy` | sensitivity, specificity and PPV against reference labels |
 | `stability` | does one rater repeat its own labels? |
 | `distill` | train a classifier on the labels |
 | `calibration_check`, `calibration_by_group` | does the average probability match the label rate? |
 | `corpus_prevalence` | corrected prevalence in a full corpus |
 
-`examples/` has the scripts used for the example study, [pvps_reddit](https://github.com/datasciencedynamics/pvps_reddit).
+`examples/` has the scripts used for the example study, [pvps_reddit](https://github.com/datasciencedynamics/pvps_reddit), and `examples/psytar/`, which tests LLM labels against labels made by people.
 
 ## What it cannot tell you
 

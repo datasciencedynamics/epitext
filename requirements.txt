@@ -1,1 +1,1 @@
--e .[dev,parquet]
+-e .[dev,parquet,examples]

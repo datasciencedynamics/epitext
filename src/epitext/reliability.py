@@ -5,6 +5,7 @@ kappa               two raters: Cohen's kappa with a bootstrap 95% interval
 pairwise_kappa      three or more raters: kappa for every pair
 krippendorff_alpha  any number of raters: one overall agreement score
 stability           one rater, several runs: does it repeat its own labels?
+accuracy            one rater against reference labels, such as experts' labels
 
 Labels can be 0/1 or categories such as "early" and "late".
 """
@@ -15,7 +16,7 @@ from typing import NamedTuple
 import numpy as np
 import pandas as pd
 
-from epitext.prevalence import prevalence
+from epitext.prevalence import Prevalence, _binary, prevalence
 
 
 class Agreement(NamedTuple):
@@ -39,6 +40,12 @@ class Stability(NamedTuple):
     ci_high: float
     n: int
     runs: int
+
+
+class Accuracy(NamedTuple):
+    sensitivity: Prevalence
+    specificity: Prevalence
+    ppv: Prevalence
 
 
 def _kappa_from_table(table):
@@ -145,3 +152,23 @@ def stability(ratings):
     complete = ratings.dropna()
     same = prevalence((complete.nunique(axis=1) == 1).astype(int))
     return Stability(same.rate, same.ci_low, same.ci_high, same.n, ratings.shape[1])
+
+
+def accuracy(labels, reference):
+    """Compare 0/1 labels with reference labels, such as those made by people.
+
+    sensitivity  share of the true cases that were labeled 1
+    specificity  share of the non-cases that were labeled 0
+    ppv          share of the texts labeled 1 that are true cases
+
+    Each comes with a Wilson 95% interval and its counts. This is only as good
+    as the reference: people disagree with each other too.
+    """
+    y, ref = _binary(labels, "labels"), _binary(reference, "reference")
+    if len(y) != len(ref):
+        raise ValueError("labels and reference must cover the same texts")
+    if ref.min() == ref.max():
+        raise ValueError("the reference needs both cases and non-cases")
+    if y.sum() == 0:
+        raise ValueError("no text was labeled 1, so ppv is undefined")
+    return Accuracy(prevalence(y[ref == 1]), prevalence(1 - y[ref == 0]), prevalence(ref[y == 1]))

@@ -22,6 +22,7 @@ classifiers = [
 
 [project.optional-dependencies]
 parquet = ["pyarrow"]
+examples = ["openpyxl"]
 dev = ["pytest>=7", "pytest-cov", "build", "twine", "nbstripout"]
 
 [project.scripts]
