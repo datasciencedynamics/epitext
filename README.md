@@ -1,10 +1,17 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/datasciencedynamics/epitext/main/assets/logo.svg" alt="epitext" width="220">
+<p align="left">
+  <img src="https://raw.githubusercontent.com/datasciencedynamics/datasciencedynamics.github.io/refs/heads/main/Astro/public/data_science_dynamics_logo.svg" alt="Data Science Dynamics" width="250"/>
 </p>
-
-# epitext
-
-**How many people in a pile of text have a certain health problem?** `epitext` helps you answer that properly.
+<table border="0" cellspacing="0" cellpadding="0">
+  <tr>
+    <td valign="middle">
+      <h1>epitext</h1>
+      <p><b>How many people in a pile of text have a certain health problem?</b> <code>epitext</code> is a Python library that answers this with a written definition. An LLM applies the definition to each text, the library checks whether the LLM can be trusted, and a small classifier scales the answer up to a full corpus.</p>
+    </td>
+    <td valign="middle" width="200" align="center">
+      <img src="https://raw.githubusercontent.com/datasciencedynamics/epitext/refs/heads/main/assets/logo.svg" alt="epitext" width="200"/>
+    </td>
+  </tr>
+</table>
 
 Say you want to know how many men posting on Reddit have chronic pain after a vasectomy.
 
