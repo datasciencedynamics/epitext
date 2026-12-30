@@ -1,33 +1,21 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/datasciencedynamics/epitext/main/assets/logo.svg" alt="epitext" width="220">
+</p>
+
 # epitext
 
-Measure how common a clinical outcome is in free text, using a written definition.
+**How many people in a pile of text have a certain health problem?** `epitext` helps you answer that properly.
 
-Counting keywords is the usual way to do this, and it can be wrong in either direction:
+Say you want to know how many men posting on Reddit have chronic pain after a vasectomy.
 
-- **Too high.** In a random sample of 691 posts from r/Vasectomy, 48.6% contain a pain word, but only 4.6% describe chronic pain under a clinical definition.
-- **Too low.** In 891 antidepressant reviews, 15.9% contain a form of the word "withdraw", but human readers found withdrawal symptoms in 24.8%.
+1. **Counting a word misleads you.** 48.6% of posts in our sample contain a word like "pain". Many of those men are asking what to expect, or are sore two days after surgery.
+2. **A written definition fixes that.** You write down what counts, such as "pain 3 months or more after the procedure". A large language model (LLM) reads every post and applies it. Now it is 4.6%.
+3. **Then you check the LLM.** Does a second LLM agree? Does it repeat its own answers? Does it agree with people?
+4. **Then you scale up.** A small, fast classifier learns from the LLM and scores every post. `epitext` measures how far off it is and corrects the result.
 
-`epitext` helps you:
-
-1. **Compare** keyword counts with a written definition on the same texts.
-2. **Label** texts with an LLM that follows your definition, on your own computer if you like.
-3. **Check** whether different LLMs agree, and whether one LLM repeats its own answers.
-4. **Train** a small classifier on those labels, test its calibration, and estimate prevalence across a full corpus.
+New here? The [walkthrough notebook](https://github.com/datasciencedynamics/epitext/blob/main/notebooks/walkthrough.ipynb) explains each step in plain words.
 
 **Status:** early development. Function names may still change.
-
-## Does it work?
-
-We compared a small local model (Qwen3.5 9B) with labels made by people, on 891 antidepressant reviews from the [PsyTAR](https://doi.org/10.1016/j.dib.2019.103838) dataset. The definition and keyword rules were [committed](examples/psytar/codebook.md) before any results were seen.
-
-| | rate | sensitivity | PPV | kappa with human labels |
-|---|---|---|---|---|
-| human labels | 24.8% | | | |
-| **LLM with a definition** | **23.3%** | 78.7% (72.9 to 83.6) | 83.7% (78.0 to 88.1) | **0.751** (0.701 to 0.802) |
-| keywords, "withdraw" only | 15.9% | 52.9% (46.4 to 59.4) | 82.4% (75.3 to 87.8) | 0.559 (0.495 to 0.623) |
-| keywords, broad list | 28.4% | 74.2% (68.1 to 79.5) | 64.8% (58.8 to 70.4) | 0.581 (0.519 to 0.641) |
-
-The LLM agreed with people clearly better than either keyword rule. It was not perfect: it missed about 1 in 5 of the reviews that people marked. A long keyword list came fairly close on the overall rate, but about 1 in 3 of the reviews it flagged were wrong. This is one topic and one small model, so test it on your own texts. Details are in [`examples/psytar`](examples/psytar).
 
 ## Install
 
@@ -139,6 +127,25 @@ kappa(df["pvps_a"], df["pvps_b"])                 # agreement between two raters
 
 `examples/` has the scripts used for the example study, [pvps_reddit](https://github.com/datasciencedynamics/pvps_reddit), and `examples/psytar/`, which tests LLM labels against labels made by people.
 
+## Does it work?
+
+We compared a small local model (Qwen3.5 9B) with labels made by people, on 891 antidepressant reviews from the [PsyTAR](https://doi.org/10.1016/j.dib.2019.103838) dataset. The definition and keyword rules were [committed](https://github.com/datasciencedynamics/epitext/blob/main/examples/psytar/codebook.md) before any results were seen.
+
+| | rate | sensitivity | PPV | kappa with human labels |
+|---|---|---|---|---|
+| human labels | 24.8% | | | |
+| **LLM with a definition** | **23.3%** | 78.7% (72.9 to 83.6) | 83.7% (78.0 to 88.1) | **0.751** (0.701 to 0.802) |
+| keywords, "withdraw" only | 15.9% | 52.9% (46.4 to 59.4) | 82.4% (75.3 to 87.8) | 0.559 (0.495 to 0.623) |
+| keywords, broad list | 28.4% | 74.2% (68.1 to 79.5) | 64.8% (58.8 to 70.4) | 0.581 (0.519 to 0.641) |
+
+- **Sensitivity:** of the reviews people marked, how many were caught
+- **PPV:** of the reviews that were flagged, how many people agreed with
+- **Kappa:** agreement beyond what guessing would give, from 0 (guessing) to 1 (perfect)
+
+Counting words can also miss cases: only 15.9% of these reviews contain a form of "withdraw", but people found withdrawal symptoms in 24.8%.
+
+The LLM agreed with people clearly better than either keyword rule. It was not perfect: it missed about 1 in 5 of the reviews that people marked. A long keyword list came fairly close on the overall rate, but about 1 in 3 of the reviews it flagged were wrong. This is one topic and one small model, so test it on your own texts. Details are in [`examples/psytar`](https://github.com/datasciencedynamics/epitext/blob/main/examples/psytar).
+
 ## What it cannot tell you
 
 - **Agreement is not accuracy.** Two LLMs can agree and both be wrong. To find out, have qualified people label a random sample, then use `accuracy`.
@@ -158,7 +165,7 @@ make test
 
 ## Contributing and citing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to report a problem or suggest a change, and [CITATION.cff](CITATION.cff) to cite `epitext`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](https://github.com/datasciencedynamics/epitext/blob/main/CONTRIBUTING.md) to report a problem or suggest a change, and [CITATION.cff](https://github.com/datasciencedynamics/epitext/blob/main/CITATION.cff) to cite `epitext`. Changes are listed in [CHANGELOG.md](https://github.com/datasciencedynamics/epitext/blob/main/CHANGELOG.md).
 
 ## License
 
