@@ -3,6 +3,13 @@
 from importlib.metadata import version
 
 from epitext.prevalence import prevalence, prevalence_ratio
+from epitext.reliability import kappa, krippendorff_alpha, pairwise_kappa
 
 __version__ = version("epitext")
-__all__ = ["prevalence", "prevalence_ratio"]
+__all__ = [
+    "kappa",
+    "krippendorff_alpha",
+    "pairwise_kappa",
+    "prevalence",
+    "prevalence_ratio",
+]
