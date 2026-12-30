@@ -3,6 +3,7 @@
 <br>
 
 [![PyPI](https://img.shields.io/pypi/v/epitext.svg?include_prereleases)](https://pypi.org/project/epitext/)
+[![Docs](https://img.shields.io/badge/docs-datasciencedynamics.com%2Fepitext-1F6FB2)](https://datasciencedynamics.com/epitext/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25809557.svg)](https://doi.org/10.5281/zenodo.25809557)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/datasciencedynamics/epitext/blob/main/LICENSE)
 
@@ -41,7 +42,7 @@ Each input is a column of 0s and 1s, one per text.
 
 ## Documentation
 
-Labeling with an LLM, accuracy checks, corpus estimates, the command line and validation results are in the [full README on GitHub](https://github.com/datasciencedynamics/epitext#readme).
+https://datasciencedynamics.com/epitext/
 
 ## Author
 

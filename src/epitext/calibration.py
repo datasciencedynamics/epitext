@@ -38,11 +38,31 @@ def calibration_check(labels, probabilities, n_boot=2000, seed=42):
     its own training texts too well, and a sample enriched for positives does
     not represent the corpus.
 
-    difference is mean probability minus label rate, so above zero means the
-    model overestimates. Its bootstrap 95% interval shows how large an error
-    the sample cannot rule out: a wide interval means too few texts, even when
-    the difference itself is close to zero. With fewer than 10 texts the
-    interval is left blank (NaN).
+    Parameters
+    ----------
+    labels : array-like of 0 and 1
+        One label per text.
+    probabilities : array-like of float
+        The model's probability for each of the same texts, from 0 to 1.
+    n_boot : int
+        Number of bootstrap rounds.
+    seed : int
+        Random seed, so the interval is the same every time.
+
+    Returns
+    -------
+    Calibration
+        ``n``, ``positives``, ``label_rate``, ``label_ci_low``,
+        ``label_ci_high``, ``mean_probability``, ``difference``,
+        ``diff_ci_low`` and ``diff_ci_high``.
+
+    Notes
+    -----
+    ``difference`` is the mean probability minus the label rate, so above zero
+    means the model overestimates. Its interval shows how large an error the
+    sample cannot rule out: a wide interval means too few texts, even when the
+    difference itself is close to zero. With fewer than 10 texts the interval is
+    left blank (NaN).
     """
     y = _binary(labels, "labels")
     p = np.asarray(probabilities, dtype=float)
@@ -65,10 +85,29 @@ def calibration_check(labels, probabilities, n_boot=2000, seed=42):
 
 
 def calibration_by_group(labels, probabilities, groups, n_boot=2000, seed=42):
-    """Run calibration_check overall and within each group.
+    """Run :func:`calibration_check` overall and within each group.
 
     An overall average can hide a group the model gets badly wrong, because
-    errors in opposite directions cancel out. Returns one row per group.
+    errors in opposite directions cancel out.
+
+    Parameters
+    ----------
+    labels : array-like of 0 and 1
+        One label per text.
+    probabilities : array-like of float
+        The model's probability for each of the same texts.
+    groups : array-like
+        The group each text belongs to, with none missing.
+    n_boot : int
+        Number of bootstrap rounds.
+    seed : int
+        Random seed, so the interval is the same every time.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row for all texts, then one row per group, with the columns of
+        :func:`calibration_check`.
     """
     df = pd.DataFrame({"y": np.asarray(labels), "p": np.asarray(probabilities),
                        "group": np.asarray(groups)})
@@ -93,14 +132,31 @@ class CorpusPrevalence(NamedTuple):
 def corpus_prevalence(corpus_probabilities, labels, probabilities, n_boot=2000, seed=42):
     """Prevalence in a full corpus, corrected with a labeled random sample.
 
-    corpus_probabilities: the model's probability for every text in the corpus.
-    labels, probabilities: a random sample of that same corpus, scored by a
-        model that did not train on it.
+    Parameters
+    ----------
+    corpus_probabilities : array-like of float
+        The model's probability for every text in the corpus.
+    labels : array-like of 0 and 1
+        Labels for a random sample of that same corpus, at least 10 texts.
+    probabilities : array-like of float
+        Probabilities for the sample, from a model that did not train on it.
+    n_boot : int
+        Number of bootstrap rounds.
+    seed : int
+        Random seed, so the interval is the same every time.
 
-    mean_probability is the plain average over the corpus. adjusted subtracts
-    the model's average error on the sample, and its 95% interval carries over
-    how uncertain that error is. The interval covers error in the classifier,
-    not error in the labels it was trained on.
+    Returns
+    -------
+    CorpusPrevalence
+        ``mean_probability``, ``adjusted``, ``ci_low``, ``ci_high``,
+        ``n_corpus`` and ``n_checked``.
+
+    Notes
+    -----
+    ``mean_probability`` is the plain average over the corpus. ``adjusted``
+    subtracts the model's average error on the sample, and its 95% interval
+    carries over how uncertain that error is. The interval covers error in the
+    classifier, not error in the labels it was trained on.
     """
     p = np.asarray(corpus_probabilities, dtype=float)
     if len(p) == 0 or not ((p >= 0) & (p <= 1)).all():

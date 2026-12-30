@@ -42,7 +42,23 @@ def prevalence(labels):
     """Share of texts labeled 1, with a Wilson 95% interval.
 
     Wilson intervals stay sensible for rare outcomes and small samples, where
-    the usual p +/- 1.96 * SE interval can go below zero.
+    the usual ``p +/- 1.96 * SE`` interval can go below zero.
+
+    Parameters
+    ----------
+    labels : array-like of 0 and 1
+        One label per text, with no missing values.
+
+    Returns
+    -------
+    Prevalence
+        ``rate``, ``ci_low``, ``ci_high``, ``positives`` and ``n``.
+
+    Examples
+    --------
+    >>> result = prevalence([1] * 32 + [0] * 659)
+    >>> print(f"{result.rate:.1%} ({result.ci_low:.1%} to {result.ci_high:.1%})")
+    4.6% (3.3% to 6.5%)
     """
     x = _binary(labels, "labels")
     n, k = len(x), int(x.sum())
@@ -56,8 +72,25 @@ def prevalence(labels):
 def prevalence_ratio(keyword, definition, n_boot=5000, seed=42):
     """How many times higher the keyword rate is than the definition rate.
 
-    Both label sets must cover the same texts in the same order. Each bootstrap
-    round redraws whole texts, so a text's two labels always stay together.
+    Each bootstrap round redraws whole texts, so a text's two labels always
+    stay together.
+
+    Parameters
+    ----------
+    keyword : array-like of 0 and 1
+        1 if the keyword rule matched the text.
+    definition : array-like of 0 and 1
+        1 if the text meets the definition. Same texts, same order.
+    n_boot : int
+        Number of bootstrap rounds.
+    seed : int
+        Random seed, so the interval is the same every time.
+
+    Returns
+    -------
+    Ratio
+        ``ratio``, ``ci_low``, ``ci_high`` and ``n``. A ratio of 10 means the
+        keyword rate is ten times the definition rate.
     """
     kw = _binary(keyword, "keyword")
     de = _binary(definition, "definition")

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Documentation site at datasciencedynamics.com/epitext.
+- Structured docstrings for every public function, and a quickstart notebook. No changes to the code.
+
 ## 0.0.0a2 (2026-12-30)
 
 - Rewrote the README, and added a short one (`README_min.md`) for PyPI.

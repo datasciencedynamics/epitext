@@ -24,12 +24,14 @@ classifiers = [
 parquet = ["pyarrow"]
 examples = ["openpyxl", "ipykernel", "matplotlib"]
 dev = ["pytest>=7", "pytest-cov", "build", "twine", "nbstripout"]
+docs = ["sphinx", "sphinx-rtd-theme", "sphinx-copybutton", "myst-nb", "ipykernel", "matplotlib"]
 
 [project.scripts]
 epitext = "epitext.cli:app"
 
 [project.urls]
 Homepage = "https://github.com/datasciencedynamics/epitext"
+Documentation = "https://datasciencedynamics.com/epitext"
 Issues = "https://github.com/datasciencedynamics/epitext/issues"
 
 [tool.setuptools.packages.find]

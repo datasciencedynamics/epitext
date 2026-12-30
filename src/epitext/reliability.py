@@ -60,7 +60,23 @@ def kappa(a, b, n_boot=2000, seed=42):
     """Cohen's kappa for two raters, with a bootstrap 95% interval.
 
     1 is perfect agreement and 0 is what chance alone would give. Only texts
-    that both raters labeled are used; the result's n says how many.
+    that both raters labeled are used.
+
+    Parameters
+    ----------
+    a, b : array-like
+        Each rater's labels, for the same texts in the same order. Labels can
+        be 0/1 or categories, and can be missing.
+    n_boot : int
+        Number of bootstrap rounds.
+    seed : int
+        Random seed, so the interval is the same every time.
+
+    Returns
+    -------
+    Agreement
+        ``value``, ``ci_low``, ``ci_high``, ``percent_agreement`` and ``n``,
+        the number of texts both raters labeled.
     """
     a, b = pd.Series(np.asarray(a)), pd.Series(np.asarray(b))
     if len(a) != len(b):
@@ -92,7 +108,20 @@ def kappa(a, b, n_boot=2000, seed=42):
 def pairwise_kappa(ratings, n_boot=2000, seed=42):
     """Cohen's kappa for every pair of raters.
 
-    ratings: DataFrame with one row per text and one column per rater.
+    Parameters
+    ----------
+    ratings : pandas.DataFrame
+        One row per text and one column per rater.
+    n_boot : int
+        Number of bootstrap rounds.
+    seed : int
+        Random seed, so the interval is the same every time.
+
+    Returns
+    -------
+    pandas.DataFrame
+        One row per pair: ``rater_1``, ``rater_2``, ``kappa``, ``ci_low``,
+        ``ci_high``, ``percent_agreement`` and ``n``.
     """
     if ratings.shape[1] < 2:
         raise ValueError("ratings needs at least two rater columns")
@@ -110,7 +139,19 @@ def krippendorff_alpha(ratings, n_boot=2000, seed=42):
     Reads like kappa (1 is perfect, 0 is chance) but takes any number of raters
     and allows gaps. Texts with fewer than two labels are left out.
 
-    ratings: DataFrame with one row per text and one column per rater.
+    Parameters
+    ----------
+    ratings : pandas.DataFrame
+        One row per text and one column per rater.
+    n_boot : int
+        Number of bootstrap rounds.
+    seed : int
+        Random seed, so the interval is the same every time.
+
+    Returns
+    -------
+    Alpha
+        ``value``, ``ci_low``, ``ci_high`` and ``n``.
     """
     # counts[i, j] = how many raters gave text i the label j
     codes, labels = pd.factorize(ratings.to_numpy(dtype=object).ravel())
@@ -143,9 +184,21 @@ def krippendorff_alpha(ratings, n_boot=2000, seed=42):
 def stability(ratings):
     """Share of texts that got the same label in every run of one rater.
 
-    ratings: DataFrame with one row per text and one column per run. Texts
-    missing a label in any run are left out. For an outcome that is rare, read
-    this next to krippendorff_alpha: labeling everything 0 is also "stable".
+    Parameters
+    ----------
+    ratings : pandas.DataFrame
+        One row per text and one column per run. Texts missing a label in any
+        run are left out.
+
+    Returns
+    -------
+    Stability
+        ``unanimous``, ``ci_low``, ``ci_high``, ``n`` and ``runs``.
+
+    Notes
+    -----
+    For a rare outcome, read this next to :func:`krippendorff_alpha`: labeling
+    everything 0 is also "stable".
     """
     if ratings.shape[1] < 2:
         raise ValueError("ratings needs at least two run columns")
@@ -157,12 +210,24 @@ def stability(ratings):
 def accuracy(labels, reference):
     """Compare 0/1 labels with reference labels, such as those made by people.
 
-    sensitivity  share of the true cases that were labeled 1
-    specificity  share of the non-cases that were labeled 0
-    ppv          share of the texts labeled 1 that are true cases
+    Parameters
+    ----------
+    labels : array-like of 0 and 1
+        The labels to test.
+    reference : array-like of 0 and 1
+        The labels taken as correct, for the same texts in the same order.
 
-    Each comes with a Wilson 95% interval and its counts. This is only as good
-    as the reference: people disagree with each other too.
+    Returns
+    -------
+    Accuracy
+        Three results, each with a Wilson 95% interval and its counts:
+        ``sensitivity``, the share of true cases labeled 1; ``specificity``,
+        the share of non-cases labeled 0; and ``ppv``, the share of texts
+        labeled 1 that are true cases.
+
+    Notes
+    -----
+    This is only as good as the reference: people disagree with each other too.
     """
     y, ref = _binary(labels, "labels"), _binary(reference, "reference")
     if len(y) != len(ref):

@@ -37,13 +37,32 @@ def default_model():
 def distill(texts, labels, model=None, n_folds=5, seed=42):
     """Train a classifier on labeled texts.
 
-    model: any scikit-learn classifier that takes raw text and has
-        predict_proba. Uses default_model() if not given.
+    Parameters
+    ----------
+    texts : array-like of str
+        The labeled texts.
+    labels : array-like of 0 and 1
+        One label per text.
+    model : scikit-learn classifier, optional
+        Any classifier that takes raw text and has ``predict_proba``. The
+        default is TF-IDF with logistic regression.
+    n_folds : int
+        Number of cross-validation folds. Each label needs at least this many
+        texts.
+    seed : int
+        Random seed for the folds.
 
-    Returns the model trained on all the texts, and one probability per text
-    from cross-validation: each text is scored by a version of the model that
-    never saw it. Pass those to calibration_check, so every labeled text can
-    count toward the check instead of one small held-out set.
+    Returns
+    -------
+    Distilled
+        ``model``, trained on all the texts, and ``probabilities``, one per
+        text from cross-validation.
+
+    Notes
+    -----
+    Each of the returned probabilities comes from a version of the model that
+    never saw that text. Pass them to :func:`calibration_check`, so every
+    labeled text can count toward the check instead of one small held-out set.
     """
     x = np.asarray(texts, dtype=object)
     y = _binary(labels, "labels")

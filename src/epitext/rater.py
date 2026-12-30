@@ -40,7 +40,25 @@ class RaterUnavailable(RuntimeError):
 
 
 class OllamaRater:
-    """A local model served by Ollama. Texts never leave the machine."""
+    """A local model served by Ollama. Texts never leave the machine.
+
+    Parameters
+    ----------
+    model : str
+        Name of an installed model, for example ``"qwen3.5:9b"``.
+    temperature : float
+        0 gives the most repeatable labels. Use a value above 0, with a
+        different seed for each run, to test stability.
+    seed : int
+        Random seed passed to the model.
+    num_ctx : int
+        Context window in tokens. A text that may not fit is refused, never
+        cut short.
+    url : str
+        Address of the Ollama server.
+    timeout : int
+        Seconds to wait for each answer.
+    """
 
     def __init__(self, model, temperature=0.0, seed=1, num_ctx=8192,
                  url="http://localhost:11434", timeout=300):
@@ -93,17 +111,35 @@ class OllamaRater:
 class OpenAIRater:
     """A model behind any OpenAI-compatible API (OpenAI, vLLM, LM Studio, ...).
 
-    Texts are sent to base_url. If that is not your own machine, make sure you
-    are allowed to share them, and expect to pay for each call.
+    Texts are sent to ``base_url``. If that is not your own machine, make sure
+    you are allowed to share them, and expect to pay for each call.
 
-    The API key is read from the environment variable named by api_key_env. It is
-    never saved. temperature and seed are sent only if you set them, because some
-    models reject them; when they are not set, "default" is recorded.
+    Parameters
+    ----------
+    model : str
+        Model name, as the API expects it.
+    base_url : str
+        Address of the API.
+    api_key_env : str
+        Name of the environment variable that holds the API key. The key is
+        never saved.
+    temperature : float, optional
+        Sent only if you set it, because some models reject it. When it is not
+        set, ``"default"`` is recorded.
+    seed : int, optional
+        Sent only if you set it, like ``temperature``.
+    extra : dict, optional
+        Other request settings, for example ``{"reasoning_effort": "low"}``.
+    timeout : int
+        Seconds to wait for each answer.
+    retries : int
+        How many times to try again when the server is busy.
 
-    extra: other request settings, for example {"reasoning_effort": "low"}.
-
+    Notes
+    -----
     Text length is not checked here, because an API does not report its limit.
-    For a local Ollama model use OllamaRater, which refuses texts that may not fit.
+    For a local Ollama model use :class:`OllamaRater`, which refuses texts that
+    may not fit.
     """
 
     def __init__(self, model, base_url="https://api.openai.com/v1",
@@ -175,16 +211,37 @@ def label_texts(texts, rater, codebook, fields, output_file,
                 id_col="id", text_col="text", progress_every=25, max_failures=10):
     """Label every row of a DataFrame and save the labels to a CSV.
 
-    fields: the labels to fill in and their allowed values, for example
-        {"stage": ["pre", "early", "late"], "pvps": [0, 1]}
-
     Each label is saved as soon as it is made, with the model and settings that
-    made it. Rerunning continues where the last run stopped and retries failures.
-    A file made with a different model, settings, codebook or fields is refused,
-    so one file always holds one rater. Returns the labels as a DataFrame.
+    made it. Rerunning continues where the last run stopped and retries
+    failures. A file made with a different model, settings, codebook or fields
+    is refused, so one file always holds one rater.
 
-    Stops after max_failures failures in a row, since that usually means a wrong
-    setting and every further call could cost money. Labels already made are kept.
+    Parameters
+    ----------
+    texts : pandas.DataFrame
+        One row per text.
+    rater : OllamaRater or OpenAIRater
+        The model that does the labeling.
+    codebook : str
+        The written definition the model follows.
+    fields : dict
+        The labels to fill in and their allowed values, for example
+        ``{"stage": ["pre", "early", "late"], "pvps": [0, 1]}``.
+    output_file : str or Path
+        CSV to write.
+    id_col, text_col : str
+        Columns with each text's unique id and the text itself.
+    progress_every : int
+        Print progress after this many texts.
+    max_failures : int
+        Stop after this many failures in a row, since that usually means a
+        wrong setting and every further call could cost money. Labels already
+        made are kept.
+
+    Returns
+    -------
+    pandas.DataFrame
+        The contents of ``output_file``.
     """
     output_file = Path(output_file)
     if texts[id_col].duplicated().any():

@@ -14,6 +14,7 @@
 </table>
 
 [![PyPI](https://img.shields.io/pypi/v/epitext.svg?include_prereleases)](https://pypi.org/project/epitext/)
+[![Docs](https://img.shields.io/badge/docs-datasciencedynamics.com%2Fepitext-1F6FB2)](https://datasciencedynamics.com/epitext/)
 [![Tests](https://github.com/datasciencedynamics/epitext/actions/workflows/tests.yml/badge.svg)](https://github.com/datasciencedynamics/epitext/actions/workflows/tests.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25809557.svg)](https://doi.org/10.5281/zenodo.25809557)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -35,7 +36,7 @@ Studies of online posts and clinical notes often count keywords and report the s
 pip install epitext
 ```
 
-Requires Python 3.10+, numpy 1.22+, pandas 1.5+, scikit-learn 1.2+ and typer 0.9+. Labeling with a local model also needs Ollama and a model, for example `ollama pull qwen3.5:9b`.
+Requires Python 3.10+, numpy 1.22+, pandas 1.5+, scikit-learn 1.2+ and typer 0.9+. Labeling with a local model also needs Ollama and a model, for example `ollama pull qwen3.5:9b`. Full documentation: [datasciencedynamics.com/epitext](https://datasciencedynamics.com/epitext/).
 
 ## Usage
 
@@ -162,11 +163,12 @@ Kappa and alpha measure agreement beyond chance: 0 is what guessing would give a
 
 ## Notebooks and examples
 
+- [`notebooks/00_quickstart.ipynb`](notebooks/00_quickstart.ipynb): the main functions on the public label file, with no other data needed.
 - [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb): the four steps in plain language, one small cell at a time. Needs the `pvps_reddit` data next to this repository.
 - [`examples/psytar`](examples/psytar): the test against human labels, with its codebook and full results.
 - [`examples/`](examples): labeling, rater comparison, stability and distillation scripts for `pvps_reddit`.
 
-Notebooks are committed without outputs.
+Notebooks are committed without outputs; the quickstart is on the documentation site with its results.
 
 ## Repository layout
 
@@ -181,7 +183,7 @@ epitext/
 │   └── cli.py           command line
 ├── tests/           unit tests, and labels from the example study (no post text)
 ├── examples/        scripts for both validation studies
-├── notebooks/       walkthrough
+├── notebooks/       quickstart and walkthrough
 └── Makefile         venv, install, test, build
 ```
 
