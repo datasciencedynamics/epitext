@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use epitext, please cite it as below."
+title: "epitext: measuring how common a clinical outcome is in free text"
+type: software
+authors:
+  - family-names: Shpaner
+    given-names: Leonid
+repository-code: "https://github.com/datasciencedynamics/epitext"
+license: MIT

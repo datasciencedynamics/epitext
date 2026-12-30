@@ -2,7 +2,12 @@
 
 Measure how common a clinical outcome is in free text, using a written definition.
 
-Counting keywords is the usual way to do this, and it can be badly wrong. In a random sample of 691 posts from r/Vasectomy, 48.6% contain a pain word, but only 4.6% describe chronic pain under a clinical definition. `epitext` helps you:
+Counting keywords is the usual way to do this, and it can be wrong in either direction:
+
+- **Too high.** In a random sample of 691 posts from r/Vasectomy, 48.6% contain a pain word, but only 4.6% describe chronic pain under a clinical definition.
+- **Too low.** In 891 antidepressant reviews, 15.9% contain a form of the word "withdraw", but human readers found withdrawal symptoms in 24.8%.
+
+`epitext` helps you:
 
 1. **Compare** keyword counts with a written definition on the same texts.
 2. **Label** texts with an LLM that follows your definition, on your own computer if you like.
@@ -10,6 +15,19 @@ Counting keywords is the usual way to do this, and it can be badly wrong. In a r
 4. **Train** a small classifier on those labels, test its calibration, and estimate prevalence across a full corpus.
 
 **Status:** early development. Function names may still change.
+
+## Does it work?
+
+We compared a small local model (Qwen3.5 9B) with labels made by people, on 891 antidepressant reviews from the [PsyTAR](https://doi.org/10.1016/j.dib.2019.103838) dataset. The definition and keyword rules were [committed](examples/psytar/codebook.md) before any results were seen.
+
+| | rate | sensitivity | PPV | kappa with human labels |
+|---|---|---|---|---|
+| human labels | 24.8% | | | |
+| **LLM with a definition** | **23.3%** | 78.7% (72.9 to 83.6) | 83.7% (78.0 to 88.1) | **0.751** (0.701 to 0.802) |
+| keywords, "withdraw" only | 15.9% | 52.9% (46.4 to 59.4) | 82.4% (75.3 to 87.8) | 0.559 (0.495 to 0.623) |
+| keywords, broad list | 28.4% | 74.2% (68.1 to 79.5) | 64.8% (58.8 to 70.4) | 0.581 (0.519 to 0.641) |
+
+The LLM agreed with people clearly better than either keyword rule. It was not perfect: it missed about 1 in 5 of the reviews that people marked. A long keyword list came fairly close on the overall rate, but about 1 in 3 of the reviews it flagged were wrong. This is one topic and one small model, so test it on your own texts. Details are in [`examples/psytar`](examples/psytar).
 
 ## Install
 
@@ -123,7 +141,7 @@ kappa(df["pvps_a"], df["pvps_b"])                 # agreement between two raters
 
 ## What it cannot tell you
 
-- **Agreement is not accuracy.** Two LLMs can agree and both be wrong. Only labels from qualified people can show that the labels are correct.
+- **Agreement is not accuracy.** Two LLMs can agree and both be wrong. To find out, have qualified people label a random sample, then use `accuracy`.
 - **A sample speaks for its source.** Prevalence among forum posts is not prevalence among patients.
 - **Check your corpus for copied text.** Reposted stories, or notes that state the outcome, can distort every number here. Read some of your texts first.
 
@@ -137,6 +155,10 @@ source epitext_venv/bin/activate
 make requirements
 make test
 ```
+
+## Contributing and citing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to report a problem or suggest a change, and [CITATION.cff](CITATION.cff) to cite `epitext`. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

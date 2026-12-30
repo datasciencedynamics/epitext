@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+First release.
+
+- Prevalence with Wilson intervals, and the ratio of keyword rate to definition rate.
+- LLM labeling with a codebook: local models through Ollama, or any OpenAI-compatible API. Saves after every text, resumes, and records the model and settings with each label.
+- Agreement between raters (Cohen's kappa, Krippendorff's alpha), repeatability of one rater, and accuracy against reference labels.
+- Classifier training on LLM labels, calibration checks overall and by group, and corrected prevalence for a full corpus.
+- Command line: `compare`, `agree`, `stability`, `label` and `distill`.
+- Examples: vasectomy posts on Reddit, and antidepressant reviews with human labels.
