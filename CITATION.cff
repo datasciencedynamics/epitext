@@ -5,7 +5,15 @@ type: software
 authors:
   - family-names: Shpaner
     given-names: Leonid
+    orcid: "https://orcid.org/0009-0007-5311-8095"
 repository-code: "https://github.com/datasciencedynamics/epitext"
-version: 0.0.0a1
+version: 0.0.0a2
 date-released: "2026-12-30"
 license: MIT
+doi: 10.5281/zenodo.25809557
+keywords:
+  - prevalence
+  - LLM annotation
+  - inter-rater reliability
+  - text classification
+  - medical text

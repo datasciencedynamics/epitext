@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "epitext"
-version = "0.0.0a1"
+version = "0.0.0a2"
 description = "Measure how common a clinical outcome is in free text, using a written definition, LLM raters and a calibrated classifier"
-readme = "README.md"
+readme = { file = "README_min.md", content-type = "text/markdown" }
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Leonid Shpaner", email = "lshpaner@ucla.edu" }]

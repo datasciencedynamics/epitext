@@ -5,7 +5,7 @@
   <tr>
     <td valign="middle">
       <h1>epitext</h1>
-      <p><b>How many people in a pile of text have a certain health problem?</b> <code>epitext</code> is a Python library that answers this with a written definition. An LLM applies the definition to each text, the library checks whether the LLM can be trusted, and a small classifier scales the answer up to a full corpus.</p>
+      <p>A Python library for measuring how common a clinical outcome is in free text. It applies a written definition with an LLM, tests whether the LLM's labels can be trusted, and extends the estimate to a full corpus with a calibrated classifier.</p>
     </td>
     <td valign="middle" width="200" align="center">
       <img src="https://raw.githubusercontent.com/datasciencedynamics/epitext/refs/heads/main/assets/logo.svg" alt="epitext" width="200"/>
@@ -13,167 +13,205 @@
   </tr>
 </table>
 
-Say you want to know how many men posting on Reddit have chronic pain after a vasectomy.
+[![PyPI](https://img.shields.io/pypi/v/epitext.svg?include_prereleases)](https://pypi.org/project/epitext/)
+[![Tests](https://github.com/datasciencedynamics/epitext/actions/workflows/tests.yml/badge.svg)](https://github.com/datasciencedynamics/epitext/actions/workflows/tests.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25809557.svg)](https://doi.org/10.5281/zenodo.25809557)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-1. **Counting a word misleads you.** 48.6% of posts in our sample contain a word like "pain". Many of those men are asking what to expect, or are sore two days after surgery.
-2. **A written definition fixes that.** You write down what counts, such as "pain 3 months or more after the procedure". A large language model (LLM) reads every post and applies it. Now it is 4.6%.
-3. **Then you check the LLM.** Does a second LLM agree? Does it repeat its own answers? Does it agree with people?
-4. **Then you scale up.** A small, fast classifier learns from the LLM and scores every post. `epitext` measures how far off it is and corrects the result.
+Studies of online posts and clinical notes often count keywords and report the share as a prevalence. That measures who used a word, which can be far from who has the condition. In a random sample of 691 posts from r/Vasectomy, 48.6% contain a pain word, but 4.6% describe chronic pain under a clinical definition.
 
-New here? The [walkthrough notebook](https://github.com/datasciencedynamics/epitext/blob/main/notebooks/walkthrough.ipynb) explains each step in plain words.
+`epitext` covers the four steps needed to replace the keyword count:
 
-**Status:** early development. Function names may still change.
+- **Compare** a keyword rule with a written definition on the same random sample: prevalence with Wilson intervals, and the ratio of the two rates with a bootstrap interval.
+- **Label** texts with an LLM that follows your codebook, using a local model through [Ollama](https://ollama.com) or any OpenAI-compatible API. The model and settings are saved with every label.
+- **Check** the labels: agreement between raters, repeatability of one rater, and accuracy against labels made by people.
+- **Scale up** with a classifier trained on the labels, calibration checks overall and by group, and a full-corpus prevalence corrected for the classifier's error.
 
-## Install
+> **For research use.** `epitext` estimates how common something is in a set of texts. It is not a medical device and should not be used to diagnose or make decisions about individual people.
+
+## Installation
 
 ```bash
 pip install epitext
 ```
 
-Labeling needs [Ollama](https://ollama.com) and a model, for example `ollama pull qwen3.5:9b`. Everything else runs without it.
+Requires Python 3.10+, numpy 1.22+, pandas 1.5+, scikit-learn 1.2+ and typer 0.9+. Labeling with a local model also needs Ollama and a model, for example `ollama pull qwen3.5:9b`.
 
-## Try it
+## Usage
 
-The repository includes a small file of labels from the example study. Clone it, then run these from its folder.
-
-**Keyword vs. definition**
-
-```bash
-epitext compare tests/fixtures/labels.csv --keyword kw_pain --definition pvps_a \
-    --where "stratum == 'random' and subreddit == 'Vasectomy'"
-```
-
-```
-n = 691
-keyword     48.6% (44.9% to 52.3%), 336 texts
-definition  4.6% (3.3% to 6.5%), 32 texts
-ratio       10.5 (7.8 to 15.3)
-```
-
-**Agreement between raters**
-
-```bash
-epitext agree tests/fixtures/labels.csv --raters pvps_a,pvps_b
-```
-
-```
-pvps_a vs pvps_b: kappa 0.942 (0.914 to 0.965), agreement 97.8%, n = 900
-```
-
-## Label your own texts
-
-You need three files:
-
-- `texts.csv` with an `id` and a `text` column
-- `codebook.md`, your definition in plain words, with rules for hard cases
-- `fields.json`, the labels to fill in and their allowed values: `{"pvps": [0, 1]}`
-
-```bash
-epitext label texts.csv --codebook codebook.md --fields fields.json --output labels.csv
-```
-
-Each label is saved as it is made, with the exact model and settings, so you can stop and rerun the same command to continue. By default, texts go only to Ollama on your own computer.
-
-### Check that the labels are repeatable
-
-An LLM can label the same text differently each time. In one test, a local model at its default temperature got a clear case wrong 2 times in 10, and never at temperature 0. `epitext` uses temperature 0 for local models. Some hosted models do not let you set it, so measure how much their labels move:
-
-```bash
-for seed in 1 2 3; do
-    epitext label texts.csv --codebook codebook.md --fields fields.json \
-        --temperature 1 --seed $seed --output run_$seed.csv
-done
-epitext stability run_1.csv run_2.csv run_3.csv --field pvps
-```
-
-### Use another provider
-
-Any OpenAI-compatible API works, hosted or local (OpenAI, vLLM, LM Studio and others):
-
-```bash
-export OPENAI_API_KEY=...
-epitext label texts.csv --codebook codebook.md --fields fields.json --output labels.csv \
-    --model MODEL_NAME --base-url https://api.openai.com/v1
-```
-
-**This sends every text to that provider and may cost money.** Do not send patient data unless you have approval. Your key is read from the environment and never saved. Labeling stops after 10 failures in a row, so a wrong setting cannot run up a bill.
-
-## Estimate prevalence in a full corpus
-
-```bash
-epitext distill labeled.csv --label-col pvps --corpus all_texts.csv \
-    --check-where "stratum == 'random'" --group-col subreddit
-```
-
-A classifier's average probability can be far off, so `epitext` measures its error on a random labeled sample and corrects for it. In the example study, a simple classifier put r/Vasectomy at 8.2%. The corrected estimate was 4.1% (95% CI 2.9 to 5.3), in line with 4.5% from the labels themselves.
-
-## Python
+The examples below use the label file in this repository, so they run from a clone without a model or an API key.
 
 ```python
 import pandas as pd
-from epitext import prevalence, prevalence_ratio, kappa
 
 df = pd.read_csv("tests/fixtures/labels.csv")
 vas = df[(df["stratum"] == "random") & (df["subreddit"] == "Vasectomy")]
-
-prevalence(vas["pvps_a"])                         # rate, 95% interval, counts
-prevalence_ratio(vas["kw_pain"], vas["pvps_a"])   # how much keywords overcount
-kappa(df["pvps_a"], df["pvps_b"])                 # agreement between two raters
 ```
 
-| function | what it does |
-|---|---|
-| `prevalence`, `prevalence_ratio` | rates with intervals, and keyword rate divided by definition rate |
-| `OllamaRater`, `OpenAIRater`, `label_texts` | label texts with a local or hosted LLM |
-| `kappa`, `pairwise_kappa`, `krippendorff_alpha` | agreement between raters |
-| `accuracy` | sensitivity, specificity and PPV against reference labels |
-| `stability` | does one rater repeat its own labels? |
-| `distill` | train a classifier on the labels |
-| `calibration_check`, `calibration_by_group` | does the average probability match the label rate? |
-| `corpus_prevalence` | corrected prevalence in a full corpus |
+### Keyword rate against definition rate
 
-`examples/` has the scripts used for the example study, [pvps_reddit](https://github.com/datasciencedynamics/pvps_reddit), and `examples/psytar/`, which tests LLM labels against labels made by people.
+```python
+from epitext import prevalence, prevalence_ratio
 
-## Does it work?
+prevalence(vas["pvps_a"])
+# rate 0.046, 95% CI 0.033 to 0.065, 32 of 691
 
-We compared a small local model (Qwen3.5 9B) with labels made by people, on 891 antidepressant reviews from the [PsyTAR](https://doi.org/10.1016/j.dib.2019.103838) dataset. The definition and keyword rules were [committed](https://github.com/datasciencedynamics/epitext/blob/main/examples/psytar/codebook.md) before any results were seen.
+prevalence_ratio(vas["kw_pain"], vas["pvps_a"])
+# ratio 10.5, 95% CI 7.8 to 15.3
+```
 
-| | rate | sensitivity | PPV | kappa with human labels |
-|---|---|---|---|---|
-| human labels | 24.8% | | | |
-| **LLM with a definition** | **23.3%** | 78.7% (72.9 to 83.6) | 83.7% (78.0 to 88.1) | **0.751** (0.701 to 0.802) |
-| keywords, "withdraw" only | 15.9% | 52.9% (46.4 to 59.4) | 82.4% (75.3 to 87.8) | 0.559 (0.495 to 0.623) |
-| keywords, broad list | 28.4% | 74.2% (68.1 to 79.5) | 64.8% (58.8 to 70.4) | 0.581 (0.519 to 0.641) |
+The bootstrap resamples whole texts, so each text's keyword flag and label stay together.
 
-- **Sensitivity:** of the reviews people marked, how many were caught
-- **PPV:** of the reviews that were flagged, how many people agreed with
-- **Kappa:** agreement beyond what guessing would give, from 0 (guessing) to 1 (perfect)
+### Label texts with an LLM
 
-Counting words can also miss cases: only 15.9% of these reviews contain a form of "withdraw", but people found withdrawal symptoms in 24.8%.
+```python
+from epitext import OllamaRater, label_texts
 
-The LLM agreed with people clearly better than either keyword rule. It was not perfect: it missed about 1 in 5 of the reviews that people marked. A long keyword list came fairly close on the overall rate, but about 1 in 3 of the reviews it flagged were wrong. This is one topic and one small model, so test it on your own texts. Details are in [`examples/psytar`](https://github.com/datasciencedynamics/epitext/blob/main/examples/psytar).
+labels = label_texts(
+    texts,                                   # DataFrame with "id" and "text"
+    OllamaRater("qwen3.5:9b"),               # temperature 0 by default
+    codebook=open("codebook.md").read(),     # your written definition
+    fields={"pvps": [0, 1]},                 # labels and their allowed values
+    output_file="labels.csv",
+)
+```
 
-## What it cannot tell you
+Labels are saved one at a time, so an interrupted run continues where it stopped. A file made with a different model, setting or codebook is refused, which keeps one file to one rater. For a hosted model use `OpenAIRater`, which reads the API key from the environment and never saves it. **It sends every text to that provider**, so do not use it with patient data unless you have approval.
 
-- **Agreement is not accuracy.** Two LLMs can agree and both be wrong. To find out, have qualified people label a random sample, then use `accuracy`.
-- **A sample speaks for its source.** Prevalence among forum posts is not prevalence among patients.
-- **Check your corpus for copied text.** Reposted stories, or notes that state the outcome, can distort every number here. Read some of your texts first.
+### Check the labels
 
-## Development
+```python
+from epitext import accuracy, kappa, krippendorff_alpha, stability
+
+kappa(df["pvps_a"], df["pvps_b"])
+# kappa 0.942, 95% CI 0.914 to 0.965, agreement 97.8%, n = 900
+```
+
+| Function | Question | Input |
+|---|---|---|
+| `kappa`, `pairwise_kappa` | Do two raters agree? | two columns, or one column per rater |
+| `krippendorff_alpha` | Do any number of raters agree, with gaps allowed? | one column per rater |
+| `stability` | Does one rater repeat its own labels? | one column per run |
+| `accuracy` | Do the labels match a reference, such as experts? | labels and reference |
+
+### Estimate prevalence in a full corpus
+
+```python
+from epitext import calibration_by_group, corpus_prevalence, distill
+
+result = distill(labeled["text"], labeled["pvps"])       # TF-IDF + logistic regression
+labeled["p"] = result.probabilities                      # each text scored by a model that never saw it
+
+checked = labeled[labeled["stratum"] == "random"]        # must be a random sample of the corpus
+calibration_by_group(checked["pvps"], checked["p"], checked["subreddit"])
+
+scores = result.model.predict_proba(corpus["text"])[:, 1]
+corpus_prevalence(scores, checked["pvps"], checked["p"])
+```
+
+`distill` accepts any scikit-learn classifier that takes raw text. To use another model, such as a fine-tuned transformer, pass its held-out and corpus probabilities straight to `corpus_prevalence`.
+
+### Command line
 
 ```bash
-conda activate conda_312
-make create_venv
-conda deactivate
-source epitext_venv/bin/activate
-make requirements
-make test
+epitext compare   labels.csv --keyword kw_pain --definition pvps_a --where "stratum == 'random' and subreddit == 'Vasectomy'"
+epitext agree     labels.csv --raters pvps_a,pvps_b
+epitext label     texts.csv --codebook codebook.md --fields fields.json --output labels.csv
+epitext stability run_1.csv run_2.csv run_3.csv --field pvps
+epitext distill   labeled.csv --label-col pvps --corpus corpus.csv --check-where "stratum == 'random'"
 ```
 
-## Contributing and citing
+Run any command with `--help` for its options.
 
-See [CONTRIBUTING.md](https://github.com/datasciencedynamics/epitext/blob/main/CONTRIBUTING.md) to report a problem or suggest a change, and [CITATION.cff](https://github.com/datasciencedynamics/epitext/blob/main/CITATION.cff) to cite `epitext`. Changes are listed in [CHANGELOG.md](https://github.com/datasciencedynamics/epitext/blob/main/CHANGELOG.md).
+## The methods
+
+| Quantity | Method |
+|---|---|
+| Prevalence interval | Wilson score interval, 95% |
+| Keyword to definition ratio | ratio of rates; percentile bootstrap over texts, 5,000 rounds |
+| Agreement, two raters | Cohen's kappa; percentile bootstrap, 2,000 rounds |
+| Agreement, any number of raters | Krippendorff's alpha for unordered labels; percentile bootstrap, 2,000 rounds |
+| Sensitivity, specificity, PPV | Wilson score intervals, 95% |
+| Classifier probabilities for labeled texts | stratified 5-fold cross-validation |
+| Corpus prevalence | mean predicted probability minus the mean error on a labeled random sample; interval from the bootstrap of that error |
+
+Kappa and alpha measure agreement beyond chance: 0 is what guessing would give and 1 is perfect. The corpus interval reflects error in the classifier. It does not include error in the labels the classifier learned from.
+
+## Validation
+
+**Against labels made by people.** 891 antidepressant reviews from the [PsyTAR](https://doi.org/10.1016/j.dib.2019.103838) dataset; the outcome is the reviewer's own withdrawal symptoms, which people marked in 24.8% of reviews. The definition and keyword rules were committed before any result was seen.
+
+| | Rate | Sensitivity | PPV | Kappa |
+|---|---|---|---|---|
+| **Qwen3.5 9B with a definition** | **23.3%** | 78.7% (72.9 to 83.6) | 83.7% (78.0 to 88.1) | **0.751** (0.701 to 0.802) |
+| Keywords, "withdraw" only | 15.9% | 52.9% (46.4 to 59.4) | 82.4% (75.3 to 87.8) | 0.559 (0.495 to 0.623) |
+| Keywords, broad list | 28.4% | 74.2% (68.1 to 79.5) | 64.8% (58.8 to 70.4) | 0.581 (0.519 to 0.641) |
+
+**Against a completed study.** The test suite recomputes the results of [pvps_reddit](https://github.com/datasciencedynamics/pvps_reddit), a study of post-vasectomy pain syndrome on Reddit, from its stored labels. The rates, the ratio, four kappas and the held-out calibration all match to the reported precision.
+
+**Correcting a biased classifier.** A TF-IDF classifier trained on that study's labels averaged 8.2% across 20,588 r/Vasectomy posts, because its training sample was enriched for cases. The corrected estimate was 4.1% (2.9 to 5.3), against 4.5% from the labels themselves.
+
+### Things to know
+
+- **Agreement is not accuracy.** Two LLMs can agree and share the same mistake. Have qualified people label a random sample and use `accuracy`.
+- **Set the temperature to 0 where you can.** At its default temperature, a local model mislabeled a clear case in 2 of 10 tries; at temperature 0 it labeled the case correctly. Where you cannot set it, report `stability`.
+- **Keywords can miss cases as well as add them.** A pain word overcounted chronic pain about tenfold; the narrow withdrawal rule undercounted by about a third.
+- **Look at groups.** An average can match overall while one group is badly off. `calibration_by_group` shows this.
+- **Read some of your texts first.** About half of one subreddit in the example study was stories copied from other sites, some with the outcome written in the text.
+- **A sample speaks for its source.** Prevalence among forum posts is not prevalence among patients.
+
+## Notebooks and examples
+
+- [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb): the four steps in plain language, one small cell at a time. Needs the `pvps_reddit` data next to this repository.
+- [`examples/psytar`](examples/psytar): the test against human labels, with its codebook and full results.
+- [`examples/`](examples): labeling, rater comparison, stability and distillation scripts for `pvps_reddit`.
+
+Notebooks are committed without outputs.
+
+## Repository layout
+
+```
+epitext/
+├── src/epitext/     the package
+│   ├── prevalence.py    rates and the keyword to definition ratio
+│   ├── rater.py         LLM labeling
+│   ├── reliability.py   agreement, stability and accuracy
+│   ├── distill.py       classifier training
+│   ├── calibration.py   calibration checks and corpus prevalence
+│   └── cli.py           command line
+├── tests/           unit tests, and labels from the example study (no post text)
+├── examples/        scripts for both validation studies
+├── notebooks/       walkthrough
+└── Makefile         venv, install, test, build
+```
+
+To work on the package, activate the base conda environment and run `make create_venv`, activate the venv, then `make requirements` and `make test`. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
+
+## Citation
+
+If you use `epitext`, please cite it.
+
+```bibtex
+@software{shpaner_2026_epitext,
+   author       = {Shpaner, Leonid},
+   title        = {epitext: measuring how common a clinical outcome is in free text},
+   month        = dec,
+   year         = 2026,
+   publisher    = {Zenodo},
+   version      = {0.0.0a2},
+   doi          = {10.5281/zenodo.25809557},
+   url          = {https://doi.org/10.5281/zenodo.25809557}
+}
+```
+
+`CITATION.cff` carries the same metadata (GitHub shows it as "Cite this repository"). If you use the PsyTAR example, cite its authors too:
+
+Zolnoori M, Fung KW, Patrick TB, et al. The PsyTAR dataset: From patients generated narratives to a corpus of adverse drug events and effectiveness of psychiatric medications. *Data in Brief*. 2019;24:103838. doi:10.1016/j.dib.2019.103838
 
 ## License
 
-MIT
+MIT. The PsyTAR labels are CC BY 4.0. The review text belongs to AskaPatient, is licensed for research only, and is not included here.
+
+## Author
+
+Leonid Shpaner, University of San Diego and Data Science Dynamics. [leonshpaner.com](https://www.leonshpaner.com)

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.0a2 (2026-12-30)
+
+- Rewrote the README, and added a short one (`README_min.md`) for PyPI.
+- Added the DOI and ORCID to the citation file.
+- Updated the GitHub Actions used for testing and publishing.
+- No changes to the code.
+
 ## 0.0.0a1 (2026-12-30)
 
 First alpha release.
