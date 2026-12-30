@@ -5,7 +5,7 @@ Reads labels and predictions from a local pvps_reddit checkout and writes two
 small CSVs next to this script. Post text, LLM reasons and Reddit post ids are
 all left out, so no row can be linked back to a post.
 
-Run from the repo root with textprev_venv active:
+Run from the repo root with epitext_venv active:
     python tests/fixtures/make_fixture.py --pvps-repo ../pvps_reddit
 """
 

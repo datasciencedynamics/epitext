@@ -1,4 +1,4 @@
-# textprev
+# epitext
 
 Measure how common a clinical outcome is in free text, starting from a written definition.
 
@@ -18,7 +18,7 @@ The first worked example is [pvps_reddit](https://github.com/datasciencedynamics
 conda activate conda_312
 make create_venv
 conda deactivate
-source textprev_venv/bin/activate
+source epitext_venv/bin/activate
 make requirements
 make test
 ```

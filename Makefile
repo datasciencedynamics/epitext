@@ -2,10 +2,10 @@
 # ------------------------------------------------------------------------------
 # GLOBALS
 # ------------------------------------------------------------------------------
-PROJECT_NAME = textprev
+PROJECT_NAME = epitext
 PYTHON_VERSION = 3.12
 PYTHON_INTERPRETER = python
-VENV_DIR = textprev_venv
+VENV_DIR = epitext_venv
 CONDA_ENV_NAME = conda_312
 
 # ------------------------------------------------------------------------------
@@ -53,7 +53,7 @@ test:
 ## Run the tests with a coverage report
 .PHONY: coverage
 coverage:
-	$(PYTHON_INTERPRETER) -m pytest --cov=textprev --cov-report=term-missing
+	$(PYTHON_INTERPRETER) -m pytest --cov=epitext --cov-report=term-missing
 
 ## Build the sdist and wheel into dist/
 .PHONY: build

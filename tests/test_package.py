@@ -1,7 +1,7 @@
 from importlib.metadata import version
 
-import textprev
+import epitext
 
 
 def test_version_matches_installed_package():
-    assert textprev.__version__ == version("textprev")
+    assert epitext.__version__ == version("epitext")
