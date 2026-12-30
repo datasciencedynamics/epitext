@@ -1,0 +1,49 @@
+name: Docs
+
+# Builds the Sphinx docs on every push to the docs branch (warnings fail the
+# build) and deploys the site to the gh-pages branch. main carries no docs.
+# The code, notebook and version come from main, so the function reference
+# always matches it. To rebuild after main changes, rerun this workflow.
+on:
+  push:
+    branches: [docs]
+    paths:
+      - "docs/**"
+      - "assets/**"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to push the built site to gh-pages
+
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Take the code, notebook and version from main
+        run: |
+          git fetch --depth 1 origin main
+          git checkout FETCH_HEAD -- src tests notebooks examples pyproject.toml README_min.md
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install package and docs dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[docs]"
+
+      - name: Build HTML
+        run: make -C docs html
+
+      - name: Deploy to gh-pages
+        if: github.ref == 'refs/heads/docs'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs/_build/html
+          publish_branch: gh-pages
+          force_orphan: true
