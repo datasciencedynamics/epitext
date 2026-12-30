@@ -2,7 +2,8 @@
 
 from importlib.metadata import version
 
-from epitext.calibration import calibration_check
+from epitext.calibration import calibration_by_group, calibration_check, corpus_prevalence
+from epitext.distill import distill
 from epitext.prevalence import prevalence, prevalence_ratio
 from epitext.rater import OllamaRater, label_texts
 from epitext.reliability import kappa, krippendorff_alpha, pairwise_kappa, stability
@@ -10,7 +11,10 @@ from epitext.reliability import kappa, krippendorff_alpha, pairwise_kappa, stabi
 __version__ = version("epitext")
 __all__ = [
     "OllamaRater",
+    "calibration_by_group",
     "calibration_check",
+    "corpus_prevalence",
+    "distill",
     "kappa",
     "krippendorff_alpha",
     "label_texts",
