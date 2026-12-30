@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "epitext"
-version = "0.0.1a1"
+version = "0.0.0a1"
 description = "Measure how common a clinical outcome is in free text, using a written definition, LLM raters and a calibrated classifier"
 readme = "README.md"
 license = "MIT"

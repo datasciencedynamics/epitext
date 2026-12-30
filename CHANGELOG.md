@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.0.0a1 (2026-12-30)
 
-First release.
+First alpha release.
 
 - Prevalence with Wilson intervals, and the ratio of keyword rate to definition rate.
 - LLM labeling with a codebook: local models through Ollama, or any OpenAI-compatible API. Saves after every text, resumes, and records the model and settings with each label.

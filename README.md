@@ -27,7 +27,7 @@ New here? The [walkthrough notebook](https://github.com/datasciencedynamics/epit
 ## Install
 
 ```bash
-pip install git+https://github.com/datasciencedynamics/epitext
+pip install epitext
 ```
 
 Labeling needs [Ollama](https://ollama.com) and a model, for example `ollama pull qwen3.5:9b`. Everything else runs without it.

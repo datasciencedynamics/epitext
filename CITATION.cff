@@ -6,4 +6,6 @@ authors:
   - family-names: Shpaner
     given-names: Leonid
 repository-code: "https://github.com/datasciencedynamics/epitext"
+version: 0.0.0a1
+date-released: "2026-12-30"
 license: MIT
