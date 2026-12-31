@@ -1,0 +1,544 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quickstart &mdash; epitext 0.0.0a2</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=fd3ede3e" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=7e40b191"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Usage Guide" href="../usage_guide.html" />
+    <link rel="prev" title="Getting Started" href="../getting_started.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/epitext_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#how-common-is-it">How common is it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#how-far-off-is-the-keyword-count">How far off is the keyword count?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#do-two-raters-agree">Do two raters agree?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#label-your-own-texts">Label your own texts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started.html#table-of-contents">Table of Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#load-the-labels">Load the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#count-a-word-then-apply-a-definition">Count a word, then apply a definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-the-labels">Check the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#check-a-classifier">Check a classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#correct-a-full-corpus-estimate">Correct a full-corpus estimate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../usage_guide.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../usage_guide.html#compare-keyword-against-definition">Compare: keyword against definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../usage_guide.html#label-apply-a-definition-with-an-llm">Label: apply a definition with an LLM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../usage_guide.html#a-local-model">A local model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../usage_guide.html#a-hosted-model">A hosted model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../usage_guide.html#what-is-saved">What is saved</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../usage_guide.html#check-can-the-labels-be-trusted">Check: can the labels be trusted?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../usage_guide.html#agreement">Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../usage_guide.html#stability">Stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../usage_guide.html#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../usage_guide.html#scale-up-estimate-a-full-corpus">Scale up: estimate a full corpus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../usage_guide.html#using-another-model">Using another model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../codebooks.html">Writing a Codebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../codebooks.html#an-example">An example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebooks.html#what-makes-one-work">What makes one work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../codebooks.html#a-good-order-to-work-in">A good order to work in</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../pitfalls.html">Common Pitfalls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command Line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#epitext-compare"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#epitext-label"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#epitext-agree"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#epitext-stability"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cli.html#epitext-distill"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../methods.html">Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#prevalence">Prevalence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#keyword-to-definition-ratio">Keyword to definition ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#cohen-s-kappa">Cohen’s kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#krippendorff-s-alpha">Krippendorff’s alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#stability">Stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#accuracy">Accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#classifier">Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#calibration">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../methods.html#corpus-prevalence">Corpus prevalence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../validation.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation.html#against-labels-made-by-people">Against labels made by people</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation.html#against-a-completed-study">Against a completed study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../validation.html#correcting-a-biased-classifier">Correcting a biased classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#prevalence">Prevalence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.prevalence"><code class="docutils literal notranslate"><span class="pre">prevalence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.prevalence_ratio"><code class="docutils literal notranslate"><span class="pre">prevalence_ratio()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#labeling">Labeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.OllamaRater"><code class="docutils literal notranslate"><span class="pre">OllamaRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.OpenAIRater"><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.label_texts"><code class="docutils literal notranslate"><span class="pre">label_texts()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#agreement-and-accuracy">Agreement and accuracy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.kappa"><code class="docutils literal notranslate"><span class="pre">kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.pairwise_kappa"><code class="docutils literal notranslate"><span class="pre">pairwise_kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.krippendorff_alpha"><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.stability"><code class="docutils literal notranslate"><span class="pre">stability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#classifier-and-calibration">Classifier and calibration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.distill"><code class="docutils literal notranslate"><span class="pre">distill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.calibration_check"><code class="docutils literal notranslate"><span class="pre">calibration_check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.calibration_by_group"><code class="docutils literal notranslate"><span class="pre">calibration_by_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../api.html#epitext.corpus_prevalence"><code class="docutils literal notranslate"><span class="pre">corpus_prevalence()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../api.html#adding-another-provider">Adding another provider</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About epitext</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../acknowledgements.html">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../citing.html">Citing epitext</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#version-0-0-0a2-2026-12-30">Version 0.0.0a2 (2026-12-30)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../changelog.html#version-0-0-0a1-2026-12-30">Version 0.0.0a1 (2026-12-30)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">epitext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Quickstart</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quickstart">
+<h1>Quickstart<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
+<p>How many posts in r/Vasectomy describe chronic pain after the procedure? This notebook answers that two ways, checks the labels, and corrects a full-corpus estimate.</p>
+<p>It uses the label file in the <code class="docutils literal notranslate"><span class="pre">epitext</span></code> repository, so it needs no model, no API key and no other data. The file holds labels only. The posts themselves are not included.</p>
+<section id="load-the-labels">
+<h2>Load the labels<a class="headerlink" href="#load-the-labels" title="Link to this heading"></a></h2>
+<p>Each row is one post. We keep a <strong>random</strong> sample of r/Vasectomy, so that its percentages can stand for the whole subreddit.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">kw_pain</span></code>: 1 if the post contains a pain word</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pvps_a</span></code>: 1 if the first LLM decided the post meets a written definition of chronic pain</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pvps_b</span></code>: the same decision from a second LLM, blank where it did not label the post</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"../tests/fixtures/labels.csv"</span><span class="p">)</span>
+<span class="n">sample</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"subreddit"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Vasectomy"</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"random"</span><span class="p">)]</span>
+<span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>691
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="count-a-word-then-apply-a-definition">
+<h2>Count a word, then apply a definition<a class="headerlink" href="#count-a-word-then-apply-a-definition" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">prevalence</span></code> returns the rate with a 95% interval. The interval is there because this is a sample: another random sample would give a slightly different number.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">prevalence</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Contains a pain word"</span><span class="p">:</span> <span class="n">prevalence</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s2">"kw_pain"</span><span class="p">]),</span>
+           <span class="s2">"Meets the definition"</span><span class="p">:</span> <span class="n">prevalence</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s2">"pvps_a"</span><span class="p">])}</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">results</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>rate</th>
+      <th>ci_low</th>
+      <th>ci_high</th>
+      <th>positives</th>
+      <th>n</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Contains a pain word</th>
+      <td>0.486</td>
+      <td>0.449</td>
+      <td>0.523</td>
+      <td>336</td>
+      <td>691</td>
+    </tr>
+    <tr>
+      <th>Meets the definition</th>
+      <td>0.046</td>
+      <td>0.033</td>
+      <td>0.065</td>
+      <td>32</td>
+      <td>691</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">rates</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span><span class="o">.</span><span class="n">rate</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+<span class="n">errors</span> <span class="o">=</span> <span class="p">[[(</span><span class="n">r</span><span class="o">.</span><span class="n">rate</span> <span class="o">-</span> <span class="n">r</span><span class="o">.</span><span class="n">ci_low</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">()],</span>
+          <span class="p">[(</span><span class="n">r</span><span class="o">.</span><span class="n">ci_high</span> <span class="o">-</span> <span class="n">r</span><span class="o">.</span><span class="n">rate</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">results</span><span class="o">.</span><span class="n">values</span><span class="p">()]]</span>
+
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">2.4</span><span class="p">))</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">results</span><span class="p">),</span> <span class="n">rates</span><span class="p">,</span> <span class="n">xerr</span><span class="o">=</span><span class="n">errors</span><span class="p">,</span> <span class="n">capsize</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#C9CDD2"</span><span class="p">,</span> <span class="s2">"#1F6FB2"</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">bar_label</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">fmt</span><span class="o">=</span><span class="s2">"</span><span class="si">%.1f%%</span><span class="s2">"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">65</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"Percent of posts, with 95</span><span class="si">% i</span><span class="s2">nterval"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Same posts, two ways of counting"</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">spines</span><span class="p">[[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/ebf7b6d62923da63f7d5211812b1c41640e1587554cfc9d3a227f622283bf8c5.png" src="../_images/ebf7b6d62923da63f7d5211812b1c41640e1587554cfc9d3a227f622283bf8c5.png" />
+</div>
+</div>
+<p>How far apart are they? <code class="docutils literal notranslate"><span class="pre">prevalence_ratio</span></code> gives the answer with its own interval.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">prevalence_ratio</span>
+
+<span class="n">prevalence_ratio</span><span class="p">(</span><span class="n">sample</span><span class="p">[</span><span class="s2">"kw_pain"</span><span class="p">],</span> <span class="n">sample</span><span class="p">[</span><span class="s2">"pvps_a"</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Ratio(ratio=10.5, ci_low=7.837010777084515, ci_high=15.3185606060606, n=691)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The keyword count is about ten times the rate under the definition.</p>
+</section>
+<section id="check-the-labels">
+<h2>Check the labels<a class="headerlink" href="#check-the-labels" title="Link to this heading"></a></h2>
+<p>A second LLM labeled 900 of the same posts. The table shows where the two agree, at the top left and bottom right.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">both</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"pvps_b"</span><span class="p">])</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="s2">"pvps_a"</span><span class="p">],</span> <span class="n">both</span><span class="p">[</span><span class="s2">"pvps_b"</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>pvps_b</th>
+      <th>0</th>
+      <th>1</th>
+    </tr>
+    <tr>
+      <th>pvps_a</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>660</td>
+      <td>8</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>12</td>
+      <td>220</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Percent agreement alone can mislead when most answers are 0, because two raters who always say 0 would agree every time. Kappa corrects for that: 0 is what chance would give, and 1 is perfect.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">kappa</span>
+
+<span class="n">agreement</span> <span class="o">=</span> <span class="n">kappa</span><span class="p">(</span><span class="n">both</span><span class="p">[</span><span class="s2">"pvps_a"</span><span class="p">],</span> <span class="n">both</span><span class="p">[</span><span class="s2">"pvps_b"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"kappa </span><span class="si">{</span><span class="n">agreement</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">agreement</span><span class="o">.</span><span class="n">ci_low</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">agreement</span><span class="o">.</span><span class="n">ci_high</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">), "</span>
+      <span class="sa">f</span><span class="s2">"agreement </span><span class="si">{</span><span class="n">agreement</span><span class="o">.</span><span class="n">percent_agreement</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">, n = </span><span class="si">{</span><span class="n">agreement</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>kappa 0.942 (0.914 to 0.965), agreement 97.8%, n = 900
+</pre></div>
+</div>
+</div>
+</div>
+<p>Agreement shows that two raters read the definition the same way. It does not show that they are right. For that, compare with labels made by people, using <code class="docutils literal notranslate"><span class="pre">accuracy</span></code>.</p>
+</section>
+<section id="check-a-classifier">
+<h2>Check a classifier<a class="headerlink" href="#check-a-classifier" title="Link to this heading"></a></h2>
+<p>A classifier trained on these labels can score every post in the subreddit. Its average probability only works as a prevalence if it matches the label rate on posts it was not trained on, so we check the held-out random posts in each group.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibration_by_group</span>
+
+<span class="n">held_out</span> <span class="o">=</span> <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"held_out"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"random"</span><span class="p">)]</span>
+<span class="n">check</span> <span class="o">=</span> <span class="n">calibration_by_group</span><span class="p">(</span><span class="n">held_out</span><span class="p">[</span><span class="s2">"pvps_a"</span><span class="p">],</span> <span class="n">held_out</span><span class="p">[</span><span class="s2">"p_pvps"</span><span class="p">],</span> <span class="n">held_out</span><span class="p">[</span><span class="s2">"subreddit"</span><span class="p">])</span>
+<span class="n">check</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"group"</span><span class="p">)[[</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"label_rate"</span><span class="p">,</span> <span class="s2">"mean_probability"</span><span class="p">,</span>
+                          <span class="s2">"difference"</span><span class="p">,</span> <span class="s2">"diff_ci_low"</span><span class="p">,</span> <span class="s2">"diff_ci_high"</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>n</th>
+      <th>label_rate</th>
+      <th>mean_probability</th>
+      <th>difference</th>
+      <th>diff_ci_low</th>
+      <th>diff_ci_high</th>
+    </tr>
+    <tr>
+      <th>group</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>all</th>
+      <td>150</td>
+      <td>0.087</td>
+      <td>0.090</td>
+      <td>0.003</td>
+      <td>-0.025</td>
+      <td>0.030</td>
+    </tr>
+    <tr>
+      <th>Vasectomy</th>
+      <td>135</td>
+      <td>0.030</td>
+      <td>0.033</td>
+      <td>0.003</td>
+      <td>-0.018</td>
+      <td>0.025</td>
+    </tr>
+    <tr>
+      <th>postvasectomypain</th>
+      <td>15</td>
+      <td>0.600</td>
+      <td>0.605</td>
+      <td>0.005</td>
+      <td>-0.182</td>
+      <td>0.198</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>Both differences are close to zero, but look at the intervals. With only 15 posts, the error for r/postvasectomypain could be almost 20 points either way.</p>
+</section>
+<section id="correct-a-full-corpus-estimate">
+<h2>Correct a full-corpus estimate<a class="headerlink" href="#correct-a-full-corpus-estimate" title="Link to this heading"></a></h2>
+<p>This last part uses <strong>made-up numbers</strong>, so that we know the right answer. Five percent of 20,000 texts are true cases, and the classifier’s probabilities run too high.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">corpus_prevalence</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">truth</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">20_000</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.05</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">probability</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">truth</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.80</span><span class="p">,</span> <span class="mf">0.06</span><span class="p">)</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mi">20_000</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+<span class="c1"># people or an LLM label a random 700 of them</span>
+<span class="n">labeled</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="mi">20_000</span><span class="p">,</span> <span class="mi">700</span><span class="p">,</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">corpus_prevalence</span><span class="p">(</span><span class="n">probability</span><span class="p">,</span> <span class="n">truth</span><span class="p">[</span><span class="n">labeled</span><span class="p">],</span> <span class="n">probability</span><span class="p">[</span><span class="n">labeled</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"true rate           </span><span class="si">{</span><span class="n">truth</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"average probability </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">mean_probability</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"corrected           </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">adjusted</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">ci_low</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">ci_high</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>true rate           5.0%
+average probability 9.7%
+corrected           5.0% (4.5% to 5.4%)
+</pre></div>
+</div>
+</div>
+</div>
+<p>The plain average is too high. The labeled sample shows by how much, and <code class="docutils literal notranslate"><span class="pre">corpus_prevalence</span></code> removes that error.</p>
+<p><strong>Next:</strong> the <a class="reference external" href="https://datasciencedynamics.com/epitext/usage_guide.html">usage guide</a> covers labeling your own texts.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../getting_started.html" class="btn btn-neutral float-left" title="Getting Started" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../usage_guide.html" class="btn btn-neutral float-right" title="Usage Guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Leon Shpaner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

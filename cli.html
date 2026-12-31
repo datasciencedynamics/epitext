@@ -1,0 +1,317 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Command Line &mdash; epitext 0.0.0a2</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fd3ede3e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7e40b191"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Methods" href="methods.html" />
+    <link rel="prev" title="Common Pitfalls" href="pitfalls.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/epitext_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#how-common-is-it">How common is it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#how-far-off-is-the-keyword-count">How far off is the keyword count?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#do-two-raters-agree">Do two raters agree?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#label-your-own-texts">Label your own texts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#table-of-contents">Table of Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="_notebooks/00_quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#load-the-labels">Load the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#count-a-word-then-apply-a-definition">Count a word, then apply a definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#check-the-labels">Check the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#check-a-classifier">Check a classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#correct-a-full-corpus-estimate">Correct a full-corpus estimate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage_guide.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#compare-keyword-against-definition">Compare: keyword against definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#label-apply-a-definition-with-an-llm">Label: apply a definition with an LLM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#a-local-model">A local model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#a-hosted-model">A hosted model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#what-is-saved">What is saved</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#check-can-the-labels-be-trusted">Check: can the labels be trusted?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#agreement">Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#stability">Stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#scale-up-estimate-a-full-corpus">Scale up: estimate a full corpus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#using-another-model">Using another model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="codebooks.html">Writing a Codebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#an-example">An example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#what-makes-one-work">What makes one work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#a-good-order-to-work-in">A good order to work in</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pitfalls.html">Common Pitfalls</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Command Line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#epitext-compare"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#epitext-label"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#epitext-agree"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#epitext-stability"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#epitext-distill"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#prevalence">Prevalence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#keyword-to-definition-ratio">Keyword to definition ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#cohen-s-kappa">Cohen’s kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#krippendorff-s-alpha">Krippendorff’s alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#stability">Stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#accuracy">Accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#classifier">Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#calibration">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#corpus-prevalence">Corpus prevalence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-labels-made-by-people">Against labels made by people</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-a-completed-study">Against a completed study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#correcting-a-biased-classifier">Correcting a biased classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#prevalence">Prevalence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.prevalence"><code class="docutils literal notranslate"><span class="pre">prevalence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.prevalence_ratio"><code class="docutils literal notranslate"><span class="pre">prevalence_ratio()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#labeling">Labeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.OllamaRater"><code class="docutils literal notranslate"><span class="pre">OllamaRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.OpenAIRater"><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.label_texts"><code class="docutils literal notranslate"><span class="pre">label_texts()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#agreement-and-accuracy">Agreement and accuracy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.kappa"><code class="docutils literal notranslate"><span class="pre">kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.pairwise_kappa"><code class="docutils literal notranslate"><span class="pre">pairwise_kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.krippendorff_alpha"><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.stability"><code class="docutils literal notranslate"><span class="pre">stability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classifier-and-calibration">Classifier and calibration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.distill"><code class="docutils literal notranslate"><span class="pre">distill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.calibration_check"><code class="docutils literal notranslate"><span class="pre">calibration_check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.calibration_by_group"><code class="docutils literal notranslate"><span class="pre">calibration_by_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.corpus_prevalence"><code class="docutils literal notranslate"><span class="pre">corpus_prevalence()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#adding-another-provider">Adding another provider</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About epitext</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing epitext</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#version-0-0-0a2-2026-12-30">Version 0.0.0a2 (2026-12-30)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#version-0-0-0a1-2026-12-30">Version 0.0.0a1 (2026-12-30)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">epitext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Command Line</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="command-line">
+<h1>Command Line<a class="headerlink" href="#command-line" title="Link to this heading"></a></h1>
+<p>Every step can be run from a terminal. Input files are CSV or Parquet with one
+row per text. Reading Parquet needs <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;epitext[parquet]&quot;</span></code>. Add
+<code class="docutils literal notranslate"><span class="pre">--help</span></code> to any command to see all its options.</p>
+<section id="epitext-compare">
+<h2><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code><a class="headerlink" href="#epitext-compare" title="Link to this heading"></a></h2>
+<p>Keyword rate against definition rate.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>epitext<span class="w"> </span>compare<span class="w"> </span>tests/fixtures/labels.csv<span class="w"> </span>--keyword<span class="w"> </span>kw_pain<span class="w"> </span>--definition<span class="w"> </span>pvps_a<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--where<span class="w"> </span><span class="s2">"stratum == 'random' and subreddit == 'Vasectomy'"</span>
+<span class="go">n = 691</span>
+<span class="go">keyword     48.6% (44.9% to 52.3%), 336 texts</span>
+<span class="go">definition  4.6% (3.3% to 6.5%), 32 texts</span>
+<span class="go">ratio       10.5 (7.8 to 15.3)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--where</span></code> keeps only the rows that match a condition.</p>
+</section>
+<section id="epitext-label">
+<h2><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code><a class="headerlink" href="#epitext-label" title="Link to this heading"></a></h2>
+<p>Label texts with an LLM.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>epitext<span class="w"> </span>label<span class="w"> </span>texts.csv<span class="w"> </span>--codebook<span class="w"> </span>codebook.md<span class="w"> </span>--fields<span class="w"> </span>fields.json<span class="w"> </span>--output<span class="w"> </span>labels.csv
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">fields.json</span></code> holds the labels and their allowed values, for example
+<code class="docutils literal notranslate"><span class="pre">{&quot;pain&quot;:</span> <span class="pre">[0,</span> <span class="pre">1]}</span></code>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 72.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--model</span></code></p></td>
+<td><p>model name; the default is <code class="docutils literal notranslate"><span class="pre">qwen3.5:9b</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--temperature</span></code></p></td>
+<td><p>0 for Ollama by default; for an API, sent only if you set it</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span></code></p></td>
+<td><p>1 for Ollama by default; for an API, sent only if you set it</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--num-ctx</span></code></p></td>
+<td><p>context window in tokens, Ollama only; the default is 8192</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--base-url</span></code></p></td>
+<td><p>use this OpenAI-compatible API in place of Ollama; <strong>every text is sent there</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--api-key-env</span></code></p></td>
+<td><p>environment variable that holds the key; the default is <code class="docutils literal notranslate"><span class="pre">OPENAI_API_KEY</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--extra</span></code></p></td>
+<td><p>other API settings as JSON</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--id-col</span></code>, <code class="docutils literal notranslate"><span class="pre">--text-col</span></code></p></td>
+<td><p>column names; the defaults are <code class="docutils literal notranslate"><span class="pre">id</span></code> and <code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="epitext-agree">
+<h2><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code><a class="headerlink" href="#epitext-agree" title="Link to this heading"></a></h2>
+<p>Agreement between two or more raters. With three or more it also prints
+Krippendorff’s alpha.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>epitext<span class="w"> </span>agree<span class="w"> </span>tests/fixtures/labels.csv<span class="w"> </span>--raters<span class="w"> </span>pvps_a,pvps_b
+<span class="go">pvps_a vs pvps_b: kappa 0.942 (0.914 to 0.965), agreement 97.8%, n = 900</span>
+</pre></div>
+</div>
+</section>
+<section id="epitext-stability">
+<h2><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code><a class="headerlink" href="#epitext-stability" title="Link to this heading"></a></h2>
+<p>Whether one rater repeats its own labels. Make each run with <code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code>,
+using a different <code class="docutils literal notranslate"><span class="pre">--seed</span></code> and <code class="docutils literal notranslate"><span class="pre">--output</span></code> and a <code class="docutils literal notranslate"><span class="pre">--temperature</span></code> above 0.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>epitext<span class="w"> </span>stability<span class="w"> </span>run_1.csv<span class="w"> </span>run_2.csv<span class="w"> </span>run_3.csv<span class="w"> </span>--field<span class="w"> </span>pain
+</pre></div>
+</div>
+</section>
+<section id="epitext-distill">
+<h2><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code><a class="headerlink" href="#epitext-distill" title="Link to this heading"></a></h2>
+<p>Train a classifier on the labels, check it, and estimate prevalence in a corpus.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>epitext<span class="w"> </span>distill<span class="w"> </span>labeled.csv<span class="w"> </span>--label-col<span class="w"> </span>pain<span class="w"> </span>--corpus<span class="w"> </span>corpus.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--check-where<span class="w"> </span><span class="s2">"stratum == 'random'"</span><span class="w"> </span>--output<span class="w"> </span>scores.csv
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--check-where</span></code> says which labeled rows are a random sample of the corpus. The
+correction depends on it, so leave it out only if they all are. <code class="docutils literal notranslate"><span class="pre">--group-col</span></code>
+also checks each group.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="pitfalls.html" class="btn btn-neutral float-left" title="Common Pitfalls" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="methods.html" class="btn btn-neutral float-right" title="Methods" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Leon Shpaner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

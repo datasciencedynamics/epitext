@@ -1,0 +1,346 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>epitext.prevalence &mdash; epitext 0.0.0a2</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fd3ede3e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7e40b191"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/epitext_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#how-common-is-it">How common is it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#how-far-off-is-the-keyword-count">How far off is the keyword count?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#do-two-raters-agree">Do two raters agree?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#label-your-own-texts">Label your own texts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#table-of-contents">Table of Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../_notebooks/00_quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#load-the-labels">Load the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#count-a-word-then-apply-a-definition">Count a word, then apply a definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#check-the-labels">Check the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#check-a-classifier">Check a classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#correct-a-full-corpus-estimate">Correct a full-corpus estimate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../usage_guide.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#compare-keyword-against-definition">Compare: keyword against definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#label-apply-a-definition-with-an-llm">Label: apply a definition with an LLM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#a-local-model">A local model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#a-hosted-model">A hosted model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#what-is-saved">What is saved</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#check-can-the-labels-be-trusted">Check: can the labels be trusted?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#agreement">Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#stability">Stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#scale-up-estimate-a-full-corpus">Scale up: estimate a full corpus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#using-another-model">Using another model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../codebooks.html">Writing a Codebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#an-example">An example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#what-makes-one-work">What makes one work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#a-good-order-to-work-in">A good order to work in</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../pitfalls.html">Common Pitfalls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-compare"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-label"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-agree"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-stability"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-distill"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../methods.html">Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#prevalence">Prevalence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#keyword-to-definition-ratio">Keyword to definition ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#cohen-s-kappa">Cohen’s kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#krippendorff-s-alpha">Krippendorff’s alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#stability">Stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#accuracy">Accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#classifier">Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#calibration">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#corpus-prevalence">Corpus prevalence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#against-labels-made-by-people">Against labels made by people</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#against-a-completed-study">Against a completed study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#correcting-a-biased-classifier">Correcting a biased classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#prevalence">Prevalence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.prevalence"><code class="docutils literal notranslate"><span class="pre">prevalence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.prevalence_ratio"><code class="docutils literal notranslate"><span class="pre">prevalence_ratio()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#labeling">Labeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.OllamaRater"><code class="docutils literal notranslate"><span class="pre">OllamaRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.OpenAIRater"><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.label_texts"><code class="docutils literal notranslate"><span class="pre">label_texts()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#agreement-and-accuracy">Agreement and accuracy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.kappa"><code class="docutils literal notranslate"><span class="pre">kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.pairwise_kappa"><code class="docutils literal notranslate"><span class="pre">pairwise_kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.krippendorff_alpha"><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.stability"><code class="docutils literal notranslate"><span class="pre">stability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#classifier-and-calibration">Classifier and calibration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.distill"><code class="docutils literal notranslate"><span class="pre">distill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.calibration_check"><code class="docutils literal notranslate"><span class="pre">calibration_check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.calibration_by_group"><code class="docutils literal notranslate"><span class="pre">calibration_by_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.corpus_prevalence"><code class="docutils literal notranslate"><span class="pre">corpus_prevalence()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#adding-another-provider">Adding another provider</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About epitext</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements.html">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citing.html">Citing epitext</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#version-0-0-0a2-2026-12-30">Version 0.0.0a2 (2026-12-30)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#version-0-0-0a1-2026-12-30">Version 0.0.0a1 (2026-12-30)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">epitext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">epitext.prevalence</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for epitext.prevalence</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Keyword vs. definition: how common is an outcome under each way of counting?</span>
+
+<span class="sd">prevalence        share of texts labeled 1, with a Wilson 95% interval</span>
+<span class="sd">prevalence_ratio  keyword rate / definition rate, with a bootstrap 95% interval</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">Z_95</span> <span class="o">=</span> <span class="mf">1.96</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Prevalence</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_high</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">positives</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Ratio</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">ratio</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_high</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_binary</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return labels as a 0/1 integer array, or raise if they are anything else."""</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must be a non-empty list or column"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>  <span class="c1"># also catches missing values</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> must contain only 0 and 1, with no missing values"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">x</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="prevalence">
+<a class="viewcode-back" href="../../api.html#epitext.prevalence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prevalence</span><span class="p">(</span><span class="n">labels</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Share of texts labeled 1, with a Wilson 95% interval.</span>
+
+<span class="sd">    Wilson intervals stay sensible for rare outcomes and small samples, where</span>
+<span class="sd">    the usual ``p +/- 1.96 * SE`` interval can go below zero.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    labels : array-like of 0 and 1</span>
+<span class="sd">        One label per text, with no missing values.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Prevalence</span>
+<span class="sd">        ``rate``, ``ci_low``, ``ci_high``, ``positives`` and ``n``.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; result = prevalence([1] * 32 + [0] * 659)</span>
+<span class="sd">    &gt;&gt;&gt; print(f"{result.rate:.1%} ({result.ci_low:.1%} to {result.ci_high:.1%})")</span>
+<span class="sd">    4.6% (3.3% to 6.5%)</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">_binary</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">k</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">denom</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">Z_95</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">centre</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="n">Z_95</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">n</span><span class="p">))</span> <span class="o">/</span> <span class="n">denom</span>
+    <span class="n">half</span> <span class="o">=</span> <span class="n">Z_95</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">p</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span> <span class="o">+</span> <span class="n">Z_95</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span><span class="p">))</span> <span class="o">/</span> <span class="n">denom</span>
+    <span class="k">return</span> <span class="n">Prevalence</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">centre</span> <span class="o">-</span> <span class="n">half</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">centre</span> <span class="o">+</span> <span class="n">half</span><span class="p">,</span> <span class="mi">1</span><span class="p">)),</span> <span class="n">k</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="prevalence_ratio">
+<a class="viewcode-back" href="../../api.html#epitext.prevalence_ratio">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">prevalence_ratio</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="n">definition</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""How many times higher the keyword rate is than the definition rate.</span>
+
+<span class="sd">    Each bootstrap round redraws whole texts, so a text's two labels always</span>
+<span class="sd">    stay together.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    keyword : array-like of 0 and 1</span>
+<span class="sd">        1 if the keyword rule matched the text.</span>
+<span class="sd">    definition : array-like of 0 and 1</span>
+<span class="sd">        1 if the text meets the definition. Same texts, same order.</span>
+<span class="sd">    n_boot : int</span>
+<span class="sd">        Number of bootstrap rounds.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed, so the interval is the same every time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Ratio</span>
+<span class="sd">        ``ratio``, ``ci_low``, ``ci_high`` and ``n``. A ratio of 10 means the</span>
+<span class="sd">        keyword rate is ten times the definition rate.</span>
+<span class="sd">    """</span>
+    <span class="n">kw</span> <span class="o">=</span> <span class="n">_binary</span><span class="p">(</span><span class="n">keyword</span><span class="p">,</span> <span class="s2">"keyword"</span><span class="p">)</span>
+    <span class="n">de</span> <span class="o">=</span> <span class="n">_binary</span><span class="p">(</span><span class="n">definition</span><span class="p">,</span> <span class="s2">"definition"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">kw</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">de</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"keyword and definition must cover the same texts"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">de</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no text meets the definition, so the ratio is undefined"</span><span class="p">)</span>
+
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">kw</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">ratios</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_boot</span><span class="p">):</span>
+        <span class="c1"># One seed per round, the same scheme as pandas' DataFrame.sample. This</span>
+        <span class="c1"># reproduces the published pvps_reddit interval exactly.</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">RandomState</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mf">1e9</span><span class="p">))</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">de</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">ratios</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kw</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">de</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+
+    <span class="n">dropped</span> <span class="o">=</span> <span class="n">n_boot</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">ratios</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">dropped</span><span class="p">:</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">dropped</span><span class="si">}</span><span class="s2"> of </span><span class="si">{</span><span class="n">n_boot</span><span class="si">}</span><span class="s2"> bootstrap rounds had no text meeting the "</span>
+            <span class="s2">"definition and were skipped; the interval may be too narrow"</span><span class="p">,</span>
+            <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">ratios</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">Ratio</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">kw</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">de</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">lo</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">hi</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Leon Shpaner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

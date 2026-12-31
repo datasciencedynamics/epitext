@@ -1,0 +1,474 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>epitext.reliability &mdash; epitext 0.0.0a2</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fd3ede3e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7e40b191"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/epitext_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#how-common-is-it">How common is it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#how-far-off-is-the-keyword-count">How far off is the keyword count?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#do-two-raters-agree">Do two raters agree?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#label-your-own-texts">Label your own texts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#table-of-contents">Table of Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../_notebooks/00_quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#load-the-labels">Load the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#count-a-word-then-apply-a-definition">Count a word, then apply a definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#check-the-labels">Check the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#check-a-classifier">Check a classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#correct-a-full-corpus-estimate">Correct a full-corpus estimate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../usage_guide.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#compare-keyword-against-definition">Compare: keyword against definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#label-apply-a-definition-with-an-llm">Label: apply a definition with an LLM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#a-local-model">A local model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#a-hosted-model">A hosted model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#what-is-saved">What is saved</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#check-can-the-labels-be-trusted">Check: can the labels be trusted?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#agreement">Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#stability">Stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#scale-up-estimate-a-full-corpus">Scale up: estimate a full corpus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#using-another-model">Using another model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../codebooks.html">Writing a Codebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#an-example">An example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#what-makes-one-work">What makes one work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#a-good-order-to-work-in">A good order to work in</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../pitfalls.html">Common Pitfalls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-compare"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-label"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-agree"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-stability"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-distill"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../methods.html">Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#prevalence">Prevalence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#keyword-to-definition-ratio">Keyword to definition ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#cohen-s-kappa">Cohen’s kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#krippendorff-s-alpha">Krippendorff’s alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#stability">Stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#accuracy">Accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#classifier">Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#calibration">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#corpus-prevalence">Corpus prevalence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#against-labels-made-by-people">Against labels made by people</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#against-a-completed-study">Against a completed study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#correcting-a-biased-classifier">Correcting a biased classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#prevalence">Prevalence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.prevalence"><code class="docutils literal notranslate"><span class="pre">prevalence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.prevalence_ratio"><code class="docutils literal notranslate"><span class="pre">prevalence_ratio()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#labeling">Labeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.OllamaRater"><code class="docutils literal notranslate"><span class="pre">OllamaRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.OpenAIRater"><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.label_texts"><code class="docutils literal notranslate"><span class="pre">label_texts()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#agreement-and-accuracy">Agreement and accuracy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.kappa"><code class="docutils literal notranslate"><span class="pre">kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.pairwise_kappa"><code class="docutils literal notranslate"><span class="pre">pairwise_kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.krippendorff_alpha"><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.stability"><code class="docutils literal notranslate"><span class="pre">stability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#classifier-and-calibration">Classifier and calibration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.distill"><code class="docutils literal notranslate"><span class="pre">distill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.calibration_check"><code class="docutils literal notranslate"><span class="pre">calibration_check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.calibration_by_group"><code class="docutils literal notranslate"><span class="pre">calibration_by_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.corpus_prevalence"><code class="docutils literal notranslate"><span class="pre">corpus_prevalence()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#adding-another-provider">Adding another provider</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About epitext</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements.html">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citing.html">Citing epitext</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#version-0-0-0a2-2026-12-30">Version 0.0.0a2 (2026-12-30)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#version-0-0-0a1-2026-12-30">Version 0.0.0a1 (2026-12-30)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">epitext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">epitext.reliability</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for epitext.reliability</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Rater reliability: do different raters give the same texts the same labels?</span>
+
+<span class="sd">kappa               two raters: Cohen's kappa with a bootstrap 95% interval</span>
+<span class="sd">pairwise_kappa      three or more raters: kappa for every pair</span>
+<span class="sd">krippendorff_alpha  any number of raters: one overall agreement score</span>
+<span class="sd">stability           one rater, several runs: does it repeat its own labels?</span>
+<span class="sd">accuracy            one rater against reference labels, such as experts' labels</span>
+
+<span class="sd">Labels can be 0/1 or categories such as "early" and "late".</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">combinations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">epitext.prevalence</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prevalence</span><span class="p">,</span> <span class="n">_binary</span><span class="p">,</span> <span class="n">prevalence</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Agreement</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_high</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">percent_agreement</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Alpha</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">value</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_high</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Stability</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">unanimous</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_high</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">runs</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Accuracy</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">sensitivity</span><span class="p">:</span> <span class="n">Prevalence</span>
+    <span class="n">specificity</span><span class="p">:</span> <span class="n">Prevalence</span>
+    <span class="n">ppv</span><span class="p">:</span> <span class="n">Prevalence</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_kappa_from_table</span><span class="p">(</span><span class="n">table</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cohen's kappa from a square table of counts, rater A by rater B."""</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="n">observed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">trace</span><span class="p">(</span><span class="n">table</span><span class="p">)</span> <span class="o">/</span> <span class="n">n</span>
+    <span class="n">expected</span> <span class="o">=</span> <span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">@</span> <span class="n">table</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span> <span class="o">/</span> <span class="n">n</span><span class="o">**</span><span class="mi">2</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span> <span class="k">if</span> <span class="n">expected</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="p">(</span><span class="n">observed</span> <span class="o">-</span> <span class="n">expected</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">expected</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="kappa">
+<a class="viewcode-back" href="../../api.html#epitext.kappa">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">kappa</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cohen's kappa for two raters, with a bootstrap 95% interval.</span>
+
+<span class="sd">    1 is perfect agreement and 0 is what chance alone would give. Only texts</span>
+<span class="sd">    that both raters labeled are used.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    a, b : array-like</span>
+<span class="sd">        Each rater's labels, for the same texts in the same order. Labels can</span>
+<span class="sd">        be 0/1 or categories, and can be missing.</span>
+<span class="sd">    n_boot : int</span>
+<span class="sd">        Number of bootstrap rounds.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed, so the interval is the same every time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Agreement</span>
+<span class="sd">        ``value``, ``ci_low``, ``ci_high``, ``percent_agreement`` and ``n``,</span>
+<span class="sd">        the number of texts both raters labeled.</span>
+<span class="sd">    """</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">a</span><span class="p">)),</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"both raters must cover the same texts in the same order"</span><span class="p">)</span>
+    <span class="n">both</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">b</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="n">both</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">b</span><span class="p">[</span><span class="n">both</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no text was labeled by both raters"</span><span class="p">)</span>
+
+    <span class="c1"># Give each label a number, then each (A, B) pair a cell in the table.</span>
+    <span class="n">codes</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">([</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">]))</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"every label is the same, so kappa is undefined"</span><span class="p">)</span>
+    <span class="n">cell</span> <span class="o">=</span> <span class="n">codes</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">*</span> <span class="n">k</span> <span class="o">+</span> <span class="n">codes</span><span class="p">[</span><span class="n">n</span><span class="p">:]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="n">cells</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_kappa_from_table</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span> <span class="n">minlength</span><span class="o">=</span><span class="n">k</span> <span class="o">*</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span>
+
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">boots</span> <span class="o">=</span> <span class="p">[</span><span class="n">compute</span><span class="p">(</span><span class="n">cell</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)])</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_boot</span><span class="p">)]</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">boots</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">Agreement</span><span class="p">(</span>
+        <span class="nb">float</span><span class="p">(</span><span class="n">compute</span><span class="p">(</span><span class="n">cell</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">lo</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">hi</span><span class="p">),</span> <span class="nb">float</span><span class="p">((</span><span class="n">codes</span><span class="p">[:</span><span class="n">n</span><span class="p">]</span> <span class="o">==</span> <span class="n">codes</span><span class="p">[</span><span class="n">n</span><span class="p">:])</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="n">n</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="pairwise_kappa">
+<a class="viewcode-back" href="../../api.html#epitext.pairwise_kappa">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pairwise_kappa</span><span class="p">(</span><span class="n">ratings</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Cohen's kappa for every pair of raters.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ratings : pandas.DataFrame</span>
+<span class="sd">        One row per text and one column per rater.</span>
+<span class="sd">    n_boot : int</span>
+<span class="sd">        Number of bootstrap rounds.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed, so the interval is the same every time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row per pair: ``rater_1``, ``rater_2``, ``kappa``, ``ci_low``,</span>
+<span class="sd">        ``ci_high``, ``percent_agreement`` and ``n``.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">ratings</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ratings needs at least two rater columns"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">{</span><span class="s2">"rater_1"</span><span class="p">:</span> <span class="n">r1</span><span class="p">,</span> <span class="s2">"rater_2"</span><span class="p">:</span> <span class="n">r2</span><span class="p">,</span>
+         <span class="o">**</span><span class="n">kappa</span><span class="p">(</span><span class="n">ratings</span><span class="p">[</span><span class="n">r1</span><span class="p">],</span> <span class="n">ratings</span><span class="p">[</span><span class="n">r2</span><span class="p">],</span> <span class="n">n_boot</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()}</span>
+        <span class="k">for</span> <span class="n">r1</span><span class="p">,</span> <span class="n">r2</span> <span class="ow">in</span> <span class="n">combinations</span><span class="p">(</span><span class="n">ratings</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">rename</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="s2">"kappa"</span><span class="p">})</span></div>
+
+
+
+<div class="viewcode-block" id="krippendorff_alpha">
+<a class="viewcode-back" href="../../api.html#epitext.krippendorff_alpha">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">krippendorff_alpha</span><span class="p">(</span><span class="n">ratings</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Krippendorff's alpha for unordered labels, with a bootstrap 95% interval.</span>
+
+<span class="sd">    Reads like kappa (1 is perfect, 0 is chance) but takes any number of raters</span>
+<span class="sd">    and allows gaps. Texts with fewer than two labels are left out.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ratings : pandas.DataFrame</span>
+<span class="sd">        One row per text and one column per rater.</span>
+<span class="sd">    n_boot : int</span>
+<span class="sd">        Number of bootstrap rounds.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed, so the interval is the same every time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Alpha</span>
+<span class="sd">        ``value``, ``ci_low``, ``ci_high`` and ``n``.</span>
+<span class="sd">    """</span>
+    <span class="c1"># counts[i, j] = how many raters gave text i the label j</span>
+    <span class="n">codes</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">factorize</span><span class="p">(</span><span class="n">ratings</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+    <span class="n">codes</span> <span class="o">=</span> <span class="n">codes</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">ratings</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1"># missing labels get code -1</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">([(</span><span class="n">codes</span> <span class="o">==</span> <span class="n">j</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">))],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">counts</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">counts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">counts</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no text has labels from two or more raters"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">counts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"every label is the same, so alpha is undefined"</span><span class="p">)</span>
+
+    <span class="n">m</span> <span class="o">=</span> <span class="n">counts</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># labels per text</span>
+    <span class="n">disagree</span> <span class="o">=</span> <span class="p">(</span><span class="n">m</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">counts</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">m</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>  <span class="c1"># within each text</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute</span><span class="p">(</span><span class="n">i</span><span class="p">):</span>
+        <span class="n">totals</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">all_labels</span> <span class="o">=</span> <span class="n">totals</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="n">by_chance</span> <span class="o">=</span> <span class="n">all_labels</span><span class="o">**</span><span class="mi">2</span> <span class="o">-</span> <span class="p">(</span><span class="n">totals</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">by_chance</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">return</span> <span class="mi">1</span> <span class="o">-</span> <span class="p">(</span><span class="n">all_labels</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">disagree</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">by_chance</span>
+
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+    <span class="n">boots</span> <span class="o">=</span> <span class="p">[</span><span class="n">compute</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_boot</span><span class="p">)]</span>
+    <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nanpercentile</span><span class="p">(</span><span class="n">boots</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">Alpha</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">compute</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n</span><span class="p">))),</span> <span class="nb">float</span><span class="p">(</span><span class="n">lo</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">hi</span><span class="p">),</span> <span class="n">n</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="stability">
+<a class="viewcode-back" href="../../api.html#epitext.stability">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">stability</span><span class="p">(</span><span class="n">ratings</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Share of texts that got the same label in every run of one rater.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ratings : pandas.DataFrame</span>
+<span class="sd">        One row per text and one column per run. Texts missing a label in any</span>
+<span class="sd">        run are left out.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Stability</span>
+<span class="sd">        ``unanimous``, ``ci_low``, ``ci_high``, ``n`` and ``runs``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    For a rare outcome, read this next to :func:`krippendorff_alpha`: labeling</span>
+<span class="sd">    everything 0 is also "stable".</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">ratings</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"ratings needs at least two run columns"</span><span class="p">)</span>
+    <span class="n">complete</span> <span class="o">=</span> <span class="n">ratings</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+    <span class="n">same</span> <span class="o">=</span> <span class="n">prevalence</span><span class="p">((</span><span class="n">complete</span><span class="o">.</span><span class="n">nunique</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">Stability</span><span class="p">(</span><span class="n">same</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span> <span class="n">same</span><span class="o">.</span><span class="n">ci_low</span><span class="p">,</span> <span class="n">same</span><span class="o">.</span><span class="n">ci_high</span><span class="p">,</span> <span class="n">same</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">ratings</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span></div>
+
+
+
+<div class="viewcode-block" id="accuracy">
+<a class="viewcode-back" href="../../api.html#epitext.accuracy">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">accuracy</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">reference</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compare 0/1 labels with reference labels, such as those made by people.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    labels : array-like of 0 and 1</span>
+<span class="sd">        The labels to test.</span>
+<span class="sd">    reference : array-like of 0 and 1</span>
+<span class="sd">        The labels taken as correct, for the same texts in the same order.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Accuracy</span>
+<span class="sd">        Three results, each with a Wilson 95% interval and its counts:</span>
+<span class="sd">        ``sensitivity``, the share of true cases labeled 1; ``specificity``,</span>
+<span class="sd">        the share of non-cases labeled 0; and ``ppv``, the share of texts</span>
+<span class="sd">        labeled 1 that are true cases.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    This is only as good as the reference: people disagree with each other too.</span>
+<span class="sd">    """</span>
+    <span class="n">y</span><span class="p">,</span> <span class="n">ref</span> <span class="o">=</span> <span class="n">_binary</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">),</span> <span class="n">_binary</span><span class="p">(</span><span class="n">reference</span><span class="p">,</span> <span class="s2">"reference"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">ref</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"labels and reference must cover the same texts"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">ref</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">==</span> <span class="n">ref</span><span class="o">.</span><span class="n">max</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the reference needs both cases and non-cases"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">y</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no text was labeled 1, so ppv is undefined"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Accuracy</span><span class="p">(</span><span class="n">prevalence</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">ref</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]),</span> <span class="n">prevalence</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">y</span><span class="p">[</span><span class="n">ref</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]),</span> <span class="n">prevalence</span><span class="p">(</span><span class="n">ref</span><span class="p">[</span><span class="n">y</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]))</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Leon Shpaner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,400 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>epitext.calibration &mdash; epitext 0.0.0a2</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=fd3ede3e" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7e40b191"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fd10adb8"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html">
+            
+              <img src="../../_static/epitext_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#how-common-is-it">How common is it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#how-far-off-is-the-keyword-count">How far off is the keyword count?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#do-two-raters-agree">Do two raters agree?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#label-your-own-texts">Label your own texts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../getting_started.html#table-of-contents">Table of Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../_notebooks/00_quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#load-the-labels">Load the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#count-a-word-then-apply-a-definition">Count a word, then apply a definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#check-the-labels">Check the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#check-a-classifier">Check a classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../_notebooks/00_quickstart.html#correct-a-full-corpus-estimate">Correct a full-corpus estimate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../usage_guide.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#compare-keyword-against-definition">Compare: keyword against definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#label-apply-a-definition-with-an-llm">Label: apply a definition with an LLM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#a-local-model">A local model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#a-hosted-model">A hosted model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#what-is-saved">What is saved</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#check-can-the-labels-be-trusted">Check: can the labels be trusted?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#agreement">Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#stability">Stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../usage_guide.html#scale-up-estimate-a-full-corpus">Scale up: estimate a full corpus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../usage_guide.html#using-another-model">Using another model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../codebooks.html">Writing a Codebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#an-example">An example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#what-makes-one-work">What makes one work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../codebooks.html#a-good-order-to-work-in">A good order to work in</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../pitfalls.html">Common Pitfalls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command Line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-compare"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-label"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-agree"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-stability"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../cli.html#epitext-distill"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../methods.html">Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#prevalence">Prevalence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#keyword-to-definition-ratio">Keyword to definition ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#cohen-s-kappa">Cohen’s kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#krippendorff-s-alpha">Krippendorff’s alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#stability">Stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#accuracy">Accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#classifier">Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#calibration">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../methods.html#corpus-prevalence">Corpus prevalence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../validation.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#against-labels-made-by-people">Against labels made by people</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#against-a-completed-study">Against a completed study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../validation.html#correcting-a-biased-classifier">Correcting a biased classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#prevalence">Prevalence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.prevalence"><code class="docutils literal notranslate"><span class="pre">prevalence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.prevalence_ratio"><code class="docutils literal notranslate"><span class="pre">prevalence_ratio()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#labeling">Labeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.OllamaRater"><code class="docutils literal notranslate"><span class="pre">OllamaRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.OpenAIRater"><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.label_texts"><code class="docutils literal notranslate"><span class="pre">label_texts()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#agreement-and-accuracy">Agreement and accuracy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.kappa"><code class="docutils literal notranslate"><span class="pre">kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.pairwise_kappa"><code class="docutils literal notranslate"><span class="pre">pairwise_kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.krippendorff_alpha"><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.stability"><code class="docutils literal notranslate"><span class="pre">stability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#classifier-and-calibration">Classifier and calibration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.distill"><code class="docutils literal notranslate"><span class="pre">distill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.calibration_check"><code class="docutils literal notranslate"><span class="pre">calibration_check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.calibration_by_group"><code class="docutils literal notranslate"><span class="pre">calibration_by_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api.html#epitext.corpus_prevalence"><code class="docutils literal notranslate"><span class="pre">corpus_prevalence()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../api.html#adding-another-provider">Adding another provider</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About epitext</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../acknowledgements.html">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../citing.html">Citing epitext</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#version-0-0-0a2-2026-12-30">Version 0.0.0a2 (2026-12-30)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#version-0-0-0a1-2026-12-30">Version 0.0.0a1 (2026-12-30)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">epitext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Module code</a></li>
+      <li class="breadcrumb-item active">epitext.calibration</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <h1>Source code for epitext.calibration</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Calibration check: can the classifier's average probability stand in for the</span>
+<span class="sd">label rate?</span>
+
+<span class="sd">Prevalence across a full corpus is estimated as the mean predicted probability.</span>
+<span class="sd">That only works if the mean probability matches the label rate on texts the</span>
+<span class="sd">classifier did not train on, which is what this module checks.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">epitext.prevalence</span><span class="w"> </span><span class="kn">import</span> <span class="n">_binary</span><span class="p">,</span> <span class="n">prevalence</span>
+
+<span class="c1"># Below this many texts a bootstrap interval is meaningless: with one text it</span>
+<span class="c1"># has zero width and looks perfectly certain.</span>
+<span class="n">MIN_FOR_INTERVAL</span> <span class="o">=</span> <span class="mi">10</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Calibration</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">positives</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">label_rate</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">label_ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">label_ci_high</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">mean_probability</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">difference</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">diff_ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">diff_ci_high</span><span class="p">:</span> <span class="nb">float</span>
+
+
+<div class="viewcode-block" id="calibration_check">
+<a class="viewcode-back" href="../../api.html#epitext.calibration_check">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calibration_check</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compare the mean predicted probability with the label rate.</span>
+
+<span class="sd">    Use a random sample of texts that were held out of training. A model scores</span>
+<span class="sd">    its own training texts too well, and a sample enriched for positives does</span>
+<span class="sd">    not represent the corpus.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    labels : array-like of 0 and 1</span>
+<span class="sd">        One label per text.</span>
+<span class="sd">    probabilities : array-like of float</span>
+<span class="sd">        The model's probability for each of the same texts, from 0 to 1.</span>
+<span class="sd">    n_boot : int</span>
+<span class="sd">        Number of bootstrap rounds.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed, so the interval is the same every time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    Calibration</span>
+<span class="sd">        ``n``, ``positives``, ``label_rate``, ``label_ci_low``,</span>
+<span class="sd">        ``label_ci_high``, ``mean_probability``, ``difference``,</span>
+<span class="sd">        ``diff_ci_low`` and ``diff_ci_high``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    ``difference`` is the mean probability minus the label rate, so above zero</span>
+<span class="sd">    means the model overestimates. Its interval shows how large an error the</span>
+<span class="sd">    sample cannot rule out: a wide interval means too few texts, even when the</span>
+<span class="sd">    difference itself is close to zero. With fewer than 10 texts the interval is</span>
+<span class="sd">    left blank (NaN).</span>
+<span class="sd">    """</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">_binary</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="s2">"labels"</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">probabilities</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">y</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"labels and probabilities must cover the same texts"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">((</span><span class="n">p</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">p</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>  <span class="c1"># also catches missing values</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"probabilities must be between 0 and 1, with none missing"</span><span class="p">)</span>
+
+    <span class="n">rate</span> <span class="o">=</span> <span class="n">prevalence</span><span class="p">(</span><span class="n">y</span><span class="p">)</span>
+    <span class="n">gap</span> <span class="o">=</span> <span class="n">p</span> <span class="o">-</span> <span class="n">y</span>
+    <span class="n">lo</span> <span class="o">=</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">MIN_FOR_INTERVAL</span><span class="p">:</span>
+        <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">seed</span><span class="p">)</span>
+        <span class="n">boots</span> <span class="o">=</span> <span class="p">[</span><span class="n">gap</span><span class="p">[</span><span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">))]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_boot</span><span class="p">)]</span>
+        <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">boots</span><span class="p">,</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">Calibration</span><span class="p">(</span>
+        <span class="n">rate</span><span class="o">.</span><span class="n">n</span><span class="p">,</span> <span class="n">rate</span><span class="o">.</span><span class="n">positives</span><span class="p">,</span> <span class="n">rate</span><span class="o">.</span><span class="n">rate</span><span class="p">,</span> <span class="n">rate</span><span class="o">.</span><span class="n">ci_low</span><span class="p">,</span> <span class="n">rate</span><span class="o">.</span><span class="n">ci_high</span><span class="p">,</span>
+        <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">gap</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="nb">float</span><span class="p">(</span><span class="n">lo</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">hi</span><span class="p">),</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="calibration_by_group">
+<a class="viewcode-back" href="../../api.html#epitext.calibration_by_group">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">calibration_by_group</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">,</span> <span class="n">groups</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Run :func:`calibration_check` overall and within each group.</span>
+
+<span class="sd">    An overall average can hide a group the model gets badly wrong, because</span>
+<span class="sd">    errors in opposite directions cancel out.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    labels : array-like of 0 and 1</span>
+<span class="sd">        One label per text.</span>
+<span class="sd">    probabilities : array-like of float</span>
+<span class="sd">        The model's probability for each of the same texts.</span>
+<span class="sd">    groups : array-like</span>
+<span class="sd">        The group each text belongs to, with none missing.</span>
+<span class="sd">    n_boot : int</span>
+<span class="sd">        Number of bootstrap rounds.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed, so the interval is the same every time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        One row for all texts, then one row per group, with the columns of</span>
+<span class="sd">        :func:`calibration_check`.</span>
+<span class="sd">    """</span>
+    <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"y"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">labels</span><span class="p">),</span> <span class="s2">"p"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">probabilities</span><span class="p">),</span>
+                       <span class="s2">"group"</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">groups</span><span class="p">)})</span>
+    <span class="k">if</span> <span class="n">df</span><span class="p">[</span><span class="s2">"group"</span><span class="p">]</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"every text needs a group"</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">df</span><span class="p">),</span> <span class="o">*</span><span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s2">"group"</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">([</span>
+        <span class="p">{</span><span class="s2">"group"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">calibration_check</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s2">"y"</span><span class="p">],</span> <span class="n">g</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span> <span class="n">n_boot</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">rows</span>
+    <span class="p">])</span></div>
+
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CorpusPrevalence</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+    <span class="n">mean_probability</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">adjusted</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_low</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">ci_high</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">n_corpus</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">n_checked</span><span class="p">:</span> <span class="nb">int</span>
+
+
+<div class="viewcode-block" id="corpus_prevalence">
+<a class="viewcode-back" href="../../api.html#epitext.corpus_prevalence">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">corpus_prevalence</span><span class="p">(</span><span class="n">corpus_probabilities</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">,</span> <span class="n">n_boot</span><span class="o">=</span><span class="mi">2000</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Prevalence in a full corpus, corrected with a labeled random sample.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    corpus_probabilities : array-like of float</span>
+<span class="sd">        The model's probability for every text in the corpus.</span>
+<span class="sd">    labels : array-like of 0 and 1</span>
+<span class="sd">        Labels for a random sample of that same corpus, at least 10 texts.</span>
+<span class="sd">    probabilities : array-like of float</span>
+<span class="sd">        Probabilities for the sample, from a model that did not train on it.</span>
+<span class="sd">    n_boot : int</span>
+<span class="sd">        Number of bootstrap rounds.</span>
+<span class="sd">    seed : int</span>
+<span class="sd">        Random seed, so the interval is the same every time.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    CorpusPrevalence</span>
+<span class="sd">        ``mean_probability``, ``adjusted``, ``ci_low``, ``ci_high``,</span>
+<span class="sd">        ``n_corpus`` and ``n_checked``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    ``mean_probability`` is the plain average over the corpus. ``adjusted``</span>
+<span class="sd">    subtracts the model's average error on the sample, and its 95% interval</span>
+<span class="sd">    carries over how uncertain that error is. The interval covers error in the</span>
+<span class="sd">    classifier, not error in the labels it was trained on.</span>
+<span class="sd">    """</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">corpus_probabilities</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">((</span><span class="n">p</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">p</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"corpus_probabilities must be between 0 and 1, with none missing"</span><span class="p">)</span>
+    <span class="n">check</span> <span class="o">=</span> <span class="n">calibration_check</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">probabilities</span><span class="p">,</span> <span class="n">n_boot</span><span class="p">,</span> <span class="n">seed</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">check</span><span class="o">.</span><span class="n">n</span> <span class="o">&lt;</span> <span class="n">MIN_FOR_INTERVAL</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"need at least </span><span class="si">{</span><span class="n">MIN_FOR_INTERVAL</span><span class="si">}</span><span class="s2"> labeled texts to correct the "</span>
+                         <span class="sa">f</span><span class="s2">"estimate, got </span><span class="si">{</span><span class="n">check</span><span class="o">.</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">mean</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+    <span class="n">adjusted</span><span class="p">,</span> <span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span>
+        <span class="p">[</span><span class="n">mean</span> <span class="o">-</span> <span class="n">check</span><span class="o">.</span><span class="n">difference</span><span class="p">,</span> <span class="n">mean</span> <span class="o">-</span> <span class="n">check</span><span class="o">.</span><span class="n">diff_ci_high</span><span class="p">,</span> <span class="n">mean</span> <span class="o">-</span> <span class="n">check</span><span class="o">.</span><span class="n">diff_ci_low</span><span class="p">],</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">CorpusPrevalence</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">adjusted</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">lo</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">hi</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">check</span><span class="o">.</span><span class="n">n</span><span class="p">)</span></div>
+
+</pre></div>
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Leon Shpaner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

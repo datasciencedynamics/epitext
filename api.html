@@ -1,0 +1,623 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Reference &mdash; epitext 0.0.0a2</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fd3ede3e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7e40b191"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Contributors/Maintainers" href="contributors.html" />
+    <link rel="prev" title="Validation" href="validation.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/epitext_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#how-common-is-it">How common is it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#how-far-off-is-the-keyword-count">How far off is the keyword count?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#do-two-raters-agree">Do two raters agree?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#label-your-own-texts">Label your own texts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#table-of-contents">Table of Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="_notebooks/00_quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#load-the-labels">Load the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#count-a-word-then-apply-a-definition">Count a word, then apply a definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#check-the-labels">Check the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#check-a-classifier">Check a classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#correct-a-full-corpus-estimate">Correct a full-corpus estimate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="usage_guide.html">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#compare-keyword-against-definition">Compare: keyword against definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#label-apply-a-definition-with-an-llm">Label: apply a definition with an LLM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#a-local-model">A local model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#a-hosted-model">A hosted model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#what-is-saved">What is saved</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#check-can-the-labels-be-trusted">Check: can the labels be trusted?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#agreement">Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#stability">Stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage_guide.html#scale-up-estimate-a-full-corpus">Scale up: estimate a full corpus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="usage_guide.html#using-another-model">Using another model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="codebooks.html">Writing a Codebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#an-example">An example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#what-makes-one-work">What makes one work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#a-good-order-to-work-in">A good order to work in</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pitfalls.html">Common Pitfalls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-compare"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-label"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-agree"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-stability"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-distill"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#prevalence">Prevalence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#keyword-to-definition-ratio">Keyword to definition ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#cohen-s-kappa">Cohen’s kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#krippendorff-s-alpha">Krippendorff’s alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#stability">Stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#accuracy">Accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#classifier">Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#calibration">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#corpus-prevalence">Corpus prevalence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-labels-made-by-people">Against labels made by people</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-a-completed-study">Against a completed study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#correcting-a-biased-classifier">Correcting a biased classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#prevalence">Prevalence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.prevalence"><code class="docutils literal notranslate"><span class="pre">prevalence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.prevalence_ratio"><code class="docutils literal notranslate"><span class="pre">prevalence_ratio()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#labeling">Labeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.OllamaRater"><code class="docutils literal notranslate"><span class="pre">OllamaRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.OpenAIRater"><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.label_texts"><code class="docutils literal notranslate"><span class="pre">label_texts()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#agreement-and-accuracy">Agreement and accuracy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.kappa"><code class="docutils literal notranslate"><span class="pre">kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.pairwise_kappa"><code class="docutils literal notranslate"><span class="pre">pairwise_kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.krippendorff_alpha"><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.stability"><code class="docutils literal notranslate"><span class="pre">stability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#classifier-and-calibration">Classifier and calibration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.distill"><code class="docutils literal notranslate"><span class="pre">distill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.calibration_check"><code class="docutils literal notranslate"><span class="pre">calibration_check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.calibration_by_group"><code class="docutils literal notranslate"><span class="pre">calibration_by_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#epitext.corpus_prevalence"><code class="docutils literal notranslate"><span class="pre">corpus_prevalence()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-another-provider">Adding another provider</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About epitext</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing epitext</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#version-0-0-0a2-2026-12-30">Version 0.0.0a2 (2026-12-30)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#version-0-0-0a1-2026-12-30">Version 0.0.0a1 (2026-12-30)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">epitext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">API Reference</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="api-reference">
+<h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading"></a></h1>
+<p>Most functions return a small named result. Read its parts by name, for example
+<code class="docutils literal notranslate"><span class="pre">result.rate</span></code>.</p>
+<section id="prevalence">
+<h2>Prevalence<a class="headerlink" href="#prevalence" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.prevalence">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">prevalence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/prevalence.html#prevalence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.prevalence" title="Link to this definition"></a></dt>
+<dd><p>Share of texts labeled 1, with a Wilson 95% interval.</p>
+<p>Wilson intervals stay sensible for rare outcomes and small samples, where
+the usual <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">+/-</span> <span class="pre">1.96</span> <span class="pre">*</span> <span class="pre">SE</span></code> interval can go below zero.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>labels</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – One label per text, with no missing values.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">rate</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_low</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_high</span></code>, <code class="docutils literal notranslate"><span class="pre">positives</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Prevalence</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">prevalence</span><span class="p">([</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">32</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">659</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">rate</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">ci_low</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">result</span><span class="o">.</span><span class="n">ci_high</span><span class="si">:</span><span class="s2">.1%</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+<span class="go">4.6% (3.3% to 6.5%)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.prevalence_ratio">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">prevalence_ratio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">keyword</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">definition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/prevalence.html#prevalence_ratio"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.prevalence_ratio" title="Link to this definition"></a></dt>
+<dd><p>How many times higher the keyword rate is than the definition rate.</p>
+<p>Each bootstrap round redraws whole texts, so a text’s two labels always
+stay together.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>keyword</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – 1 if the keyword rule matched the text.</p></li>
+<li><p><strong>definition</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – 1 if the text meets the definition. Same texts, same order.</p></li>
+<li><p><strong>n_boot</strong> (<em>int</em>) – Number of bootstrap rounds.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed, so the interval is the same every time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_low</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_high</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>. A ratio of 10 means the
+keyword rate is ten times the definition rate.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ratio</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="labeling">
+<h2>Labeling<a class="headerlink" href="#labeling" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="epitext.OllamaRater">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">OllamaRater</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_ctx</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8192</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'http://localhost:11434'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/rater.html#OllamaRater"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.OllamaRater" title="Link to this definition"></a></dt>
+<dd><p>A local model served by Ollama. Texts never leave the machine.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<em>str</em>) – Name of an installed model, for example <code class="docutils literal notranslate"><span class="pre">&quot;qwen3.5:9b&quot;</span></code>.</p></li>
+<li><p><strong>temperature</strong> (<em>float</em>) – 0 gives the most repeatable labels. Use a value above 0, with a
+different seed for each run, to test stability.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed passed to the model.</p></li>
+<li><p><strong>num_ctx</strong> (<em>int</em>) – Context window in tokens. A text that may not fit is refused, never
+cut short.</p></li>
+<li><p><strong>url</strong> (<em>str</em>) – Address of the Ollama server.</p></li>
+<li><p><strong>timeout</strong> (<em>int</em>) – Seconds to wait for each answer.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="epitext.OpenAIRater">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">OpenAIRater</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_url</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'https://api.openai.com/v1'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">api_key_env</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'OPENAI_API_KEY'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">300</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">retries</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/rater.html#OpenAIRater"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.OpenAIRater" title="Link to this definition"></a></dt>
+<dd><p>A model behind any OpenAI-compatible API (OpenAI, vLLM, LM Studio, …).</p>
+<p>Texts are sent to <code class="docutils literal notranslate"><span class="pre">base_url</span></code>. If that is not your own machine, make sure
+you are allowed to share them, and expect to pay for each call.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<em>str</em>) – Model name, as the API expects it.</p></li>
+<li><p><strong>base_url</strong> (<em>str</em>) – Address of the API.</p></li>
+<li><p><strong>api_key_env</strong> (<em>str</em>) – Name of the environment variable that holds the API key. The key is
+never saved.</p></li>
+<li><p><strong>temperature</strong> (<em>float</em><em>, </em><em>optional</em>) – Sent only if you set it, because some models reject it. When it is not
+set, <code class="docutils literal notranslate"><span class="pre">&quot;default&quot;</span></code> is recorded.</p></li>
+<li><p><strong>seed</strong> (<em>int</em><em>, </em><em>optional</em>) – Sent only if you set it, like <code class="docutils literal notranslate"><span class="pre">temperature</span></code>.</p></li>
+<li><p><strong>extra</strong> (<em>dict</em><em>, </em><em>optional</em>) – Other request settings, for example <code class="docutils literal notranslate"><span class="pre">{&quot;reasoning_effort&quot;:</span> <span class="pre">&quot;low&quot;}</span></code>.</p></li>
+<li><p><strong>timeout</strong> (<em>int</em>) – Seconds to wait for each answer.</p></li>
+<li><p><strong>retries</strong> (<em>int</em>) – How many times to try again when the server is busy.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Text length is not checked here, because an API does not report its limit.
+For a local Ollama model use <a class="reference internal" href="#epitext.OllamaRater" title="epitext.OllamaRater"><code class="xref py py-class docutils literal notranslate"><span class="pre">OllamaRater</span></code></a>, which refuses texts that
+may not fit.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.label_texts">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">label_texts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">texts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rater</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">codebook</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">id_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'id'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'text'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress_every</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">25</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_failures</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/rater.html#label_texts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.label_texts" title="Link to this definition"></a></dt>
+<dd><p>Label every row of a DataFrame and save the labels to a CSV.</p>
+<p>Each label is saved as soon as it is made, with the model and settings that
+made it. Rerunning continues where the last run stopped and retries
+failures. A file made with a different model, settings, codebook or fields
+is refused, so one file always holds one rater.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>texts</strong> (<em>pandas.DataFrame</em>) – One row per text.</p></li>
+<li><p><strong>rater</strong> (<a class="reference internal" href="#epitext.OllamaRater" title="epitext.OllamaRater"><em>OllamaRater</em></a><em> or </em><a class="reference internal" href="#epitext.OpenAIRater" title="epitext.OpenAIRater"><em>OpenAIRater</em></a>) – The model that does the labeling.</p></li>
+<li><p><strong>codebook</strong> (<em>str</em>) – The written definition the model follows.</p></li>
+<li><p><strong>fields</strong> (<em>dict</em>) – The labels to fill in and their allowed values, for example
+<code class="docutils literal notranslate"><span class="pre">{&quot;stage&quot;:</span> <span class="pre">[&quot;pre&quot;,</span> <span class="pre">&quot;early&quot;,</span> <span class="pre">&quot;late&quot;],</span> <span class="pre">&quot;pvps&quot;:</span> <span class="pre">[0,</span> <span class="pre">1]}</span></code>.</p></li>
+<li><p><strong>output_file</strong> (<em>str</em><em> or </em><em>Path</em>) – CSV to write.</p></li>
+<li><p><strong>id_col</strong> (<em>str</em>) – Columns with each text’s unique id and the text itself.</p></li>
+<li><p><strong>text_col</strong> (<em>str</em>) – Columns with each text’s unique id and the text itself.</p></li>
+<li><p><strong>progress_every</strong> (<em>int</em>) – Print progress after this many texts.</p></li>
+<li><p><strong>max_failures</strong> (<em>int</em>) – Stop after this many failures in a row, since that usually means a
+wrong setting and every further call could cost money. Labels already
+made are kept.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The contents of <code class="docutils literal notranslate"><span class="pre">output_file</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="agreement-and-accuracy">
+<h2>Agreement and accuracy<a class="headerlink" href="#agreement-and-accuracy" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.kappa">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">kappa</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/reliability.html#kappa"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.kappa" title="Link to this definition"></a></dt>
+<dd><p>Cohen’s kappa for two raters, with a bootstrap 95% interval.</p>
+<p>1 is perfect agreement and 0 is what chance alone would give. Only texts
+that both raters labeled are used.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<em>array-like</em>) – Each rater’s labels, for the same texts in the same order. Labels can
+be 0/1 or categories, and can be missing.</p></li>
+<li><p><strong>b</strong> (<em>array-like</em>) – Each rater’s labels, for the same texts in the same order. Labels can
+be 0/1 or categories, and can be missing.</p></li>
+<li><p><strong>n_boot</strong> (<em>int</em>) – Number of bootstrap rounds.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed, so the interval is the same every time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">value</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_low</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_high</span></code>, <code class="docutils literal notranslate"><span class="pre">percent_agreement</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>,
+the number of texts both raters labeled.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Agreement</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.pairwise_kappa">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">pairwise_kappa</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ratings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/reliability.html#pairwise_kappa"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.pairwise_kappa" title="Link to this definition"></a></dt>
+<dd><p>Cohen’s kappa for every pair of raters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ratings</strong> (<em>pandas.DataFrame</em>) – One row per text and one column per rater.</p></li>
+<li><p><strong>n_boot</strong> (<em>int</em>) – Number of bootstrap rounds.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed, so the interval is the same every time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One row per pair: <code class="docutils literal notranslate"><span class="pre">rater_1</span></code>, <code class="docutils literal notranslate"><span class="pre">rater_2</span></code>, <code class="docutils literal notranslate"><span class="pre">kappa</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_low</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ci_high</span></code>, <code class="docutils literal notranslate"><span class="pre">percent_agreement</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.krippendorff_alpha">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">krippendorff_alpha</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ratings</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/reliability.html#krippendorff_alpha"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.krippendorff_alpha" title="Link to this definition"></a></dt>
+<dd><p>Krippendorff’s alpha for unordered labels, with a bootstrap 95% interval.</p>
+<p>Reads like kappa (1 is perfect, 0 is chance) but takes any number of raters
+and allows gaps. Texts with fewer than two labels are left out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>ratings</strong> (<em>pandas.DataFrame</em>) – One row per text and one column per rater.</p></li>
+<li><p><strong>n_boot</strong> (<em>int</em>) – Number of bootstrap rounds.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed, so the interval is the same every time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">value</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_low</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_high</span></code> and <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Alpha</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.stability">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">stability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ratings</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/reliability.html#stability"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.stability" title="Link to this definition"></a></dt>
+<dd><p>Share of texts that got the same label in every run of one rater.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>ratings</strong> (<em>pandas.DataFrame</em>) – One row per text and one column per run. Texts missing a label in any
+run are left out.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">unanimous</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_low</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_high</span></code>, <code class="docutils literal notranslate"><span class="pre">n</span></code> and <code class="docutils literal notranslate"><span class="pre">runs</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Stability</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For a rare outcome, read this next to <a class="reference internal" href="#epitext.krippendorff_alpha" title="epitext.krippendorff_alpha"><code class="xref py py-func docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a>: labeling
+everything 0 is also “stable”.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.accuracy">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">accuracy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reference</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/reliability.html#accuracy"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.accuracy" title="Link to this definition"></a></dt>
+<dd><p>Compare 0/1 labels with reference labels, such as those made by people.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labels</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – The labels to test.</p></li>
+<li><p><strong>reference</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – The labels taken as correct, for the same texts in the same order.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Three results, each with a Wilson 95% interval and its counts:
+<code class="docutils literal notranslate"><span class="pre">sensitivity</span></code>, the share of true cases labeled 1; <code class="docutils literal notranslate"><span class="pre">specificity</span></code>,
+the share of non-cases labeled 0; and <code class="docutils literal notranslate"><span class="pre">ppv</span></code>, the share of texts
+labeled 1 that are true cases.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Accuracy</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This is only as good as the reference: people disagree with each other too.</p>
+</dd></dl>
+
+</section>
+<section id="classifier-and-calibration">
+<h2>Classifier and calibration<a class="headerlink" href="#classifier-and-calibration" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.distill">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">distill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">texts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_folds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/distill.html#distill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.distill" title="Link to this definition"></a></dt>
+<dd><p>Train a classifier on labeled texts.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>texts</strong> (<em>array-like</em><em> of </em><em>str</em>) – The labeled texts.</p></li>
+<li><p><strong>labels</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – One label per text.</p></li>
+<li><p><strong>model</strong> (<em>scikit-learn classifier</em><em>, </em><em>optional</em>) – Any classifier that takes raw text and has <code class="docutils literal notranslate"><span class="pre">predict_proba</span></code>. The
+default is TF-IDF with logistic regression.</p></li>
+<li><p><strong>n_folds</strong> (<em>int</em>) – Number of cross-validation folds. Each label needs at least this many
+texts.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed for the folds.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">model</span></code>, trained on all the texts, and <code class="docutils literal notranslate"><span class="pre">probabilities</span></code>, one per
+text from cross-validation.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Distilled</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Each of the returned probabilities comes from a version of the model that
+never saw that text. Pass them to <a class="reference internal" href="#epitext.calibration_check" title="epitext.calibration_check"><code class="xref py py-func docutils literal notranslate"><span class="pre">calibration_check()</span></code></a>, so every
+labeled text can count toward the check instead of one small held-out set.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.calibration_check">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">calibration_check</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/calibration.html#calibration_check"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.calibration_check" title="Link to this definition"></a></dt>
+<dd><p>Compare the mean predicted probability with the label rate.</p>
+<p>Use a random sample of texts that were held out of training. A model scores
+its own training texts too well, and a sample enriched for positives does
+not represent the corpus.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labels</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – One label per text.</p></li>
+<li><p><strong>probabilities</strong> (<em>array-like</em><em> of </em><em>float</em>) – The model’s probability for each of the same texts, from 0 to 1.</p></li>
+<li><p><strong>n_boot</strong> (<em>int</em>) – Number of bootstrap rounds.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed, so the interval is the same every time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">positives</span></code>, <code class="docutils literal notranslate"><span class="pre">label_rate</span></code>, <code class="docutils literal notranslate"><span class="pre">label_ci_low</span></code>,
+<code class="docutils literal notranslate"><span class="pre">label_ci_high</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_probability</span></code>, <code class="docutils literal notranslate"><span class="pre">difference</span></code>,
+<code class="docutils literal notranslate"><span class="pre">diff_ci_low</span></code> and <code class="docutils literal notranslate"><span class="pre">diff_ci_high</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Calibration</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">difference</span></code> is the mean probability minus the label rate, so above zero
+means the model overestimates. Its interval shows how large an error the
+sample cannot rule out: a wide interval means too few texts, even when the
+difference itself is close to zero. With fewer than 10 texts the interval is
+left blank (NaN).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.calibration_by_group">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">calibration_by_group</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">groups</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/calibration.html#calibration_by_group"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.calibration_by_group" title="Link to this definition"></a></dt>
+<dd><p>Run <a class="reference internal" href="#epitext.calibration_check" title="epitext.calibration_check"><code class="xref py py-func docutils literal notranslate"><span class="pre">calibration_check()</span></code></a> overall and within each group.</p>
+<p>An overall average can hide a group the model gets badly wrong, because
+errors in opposite directions cancel out.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>labels</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – One label per text.</p></li>
+<li><p><strong>probabilities</strong> (<em>array-like</em><em> of </em><em>float</em>) – The model’s probability for each of the same texts.</p></li>
+<li><p><strong>groups</strong> (<em>array-like</em>) – The group each text belongs to, with none missing.</p></li>
+<li><p><strong>n_boot</strong> (<em>int</em>) – Number of bootstrap rounds.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed, so the interval is the same every time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>One row for all texts, then one row per group, with the columns of
+<a class="reference internal" href="#epitext.calibration_check" title="epitext.calibration_check"><code class="xref py py-func docutils literal notranslate"><span class="pre">calibration_check()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>pandas.DataFrame</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="epitext.corpus_prevalence">
+<span class="sig-prename descclassname"><span class="pre">epitext.</span></span><span class="sig-name descname"><span class="pre">corpus_prevalence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">corpus_probabilities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">probabilities</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_boot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/epitext/calibration.html#corpus_prevalence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#epitext.corpus_prevalence" title="Link to this definition"></a></dt>
+<dd><p>Prevalence in a full corpus, corrected with a labeled random sample.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>corpus_probabilities</strong> (<em>array-like</em><em> of </em><em>float</em>) – The model’s probability for every text in the corpus.</p></li>
+<li><p><strong>labels</strong> (<em>array-like</em><em> of </em><em>0 and 1</em>) – Labels for a random sample of that same corpus, at least 10 texts.</p></li>
+<li><p><strong>probabilities</strong> (<em>array-like</em><em> of </em><em>float</em>) – Probabilities for the sample, from a model that did not train on it.</p></li>
+<li><p><strong>n_boot</strong> (<em>int</em>) – Number of bootstrap rounds.</p></li>
+<li><p><strong>seed</strong> (<em>int</em>) – Random seed, so the interval is the same every time.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">mean_probability</span></code>, <code class="docutils literal notranslate"><span class="pre">adjusted</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_low</span></code>, <code class="docutils literal notranslate"><span class="pre">ci_high</span></code>,
+<code class="docutils literal notranslate"><span class="pre">n_corpus</span></code> and <code class="docutils literal notranslate"><span class="pre">n_checked</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>CorpusPrevalence</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p><code class="docutils literal notranslate"><span class="pre">mean_probability</span></code> is the plain average over the corpus. <code class="docutils literal notranslate"><span class="pre">adjusted</span></code>
+subtracts the model’s average error on the sample, and its 95% interval
+carries over how uncertain that error is. The interval covers error in the
+classifier, not error in the labels it was trained on.</p>
+</dd></dl>
+
+</section>
+<section id="adding-another-provider">
+<h2>Adding another provider<a class="headerlink" href="#adding-another-provider" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">label_texts</span></code> accepts any object with two things:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">settings</span></code></dt><dd><p>A dictionary with the model name and everything that affects its answers. It
+is saved with every label.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">label(system,</span> <span class="pre">text,</span> <span class="pre">schema)</span></code></dt><dd><p>A method that sends the instructions and one text to the model, and returns
+its answer as a dictionary that follows the JSON schema.</p>
+</dd>
+</dl>
+<p>Raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> when one text fails, and
+<code class="docutils literal notranslate"><span class="pre">epitext.rater.RaterUnavailable</span></code> when the model cannot be reached at all.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="validation.html" class="btn btn-neutral float-left" title="Validation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="contributors.html" class="btn btn-neutral float-right" title="Contributors/Maintainers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Leon Shpaner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

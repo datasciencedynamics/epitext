@@ -1,0 +1,400 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usage Guide &mdash; epitext 0.0.0a2</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=fd3ede3e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=7e40b191"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=fd10adb8"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Writing a Codebook" href="codebooks.html" />
+    <link rel="prev" title="Quickstart" href="_notebooks/00_quickstart.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html">
+            
+              <img src="_static/epitext_logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#how-common-is-it">How common is it?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#how-far-off-is-the-keyword-count">How far off is the keyword count?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#do-two-raters-agree">Do two raters agree?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#label-your-own-texts">Label your own texts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#table-of-contents">Table of Contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="_notebooks/00_quickstart.html">Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#load-the-labels">Load the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#count-a-word-then-apply-a-definition">Count a word, then apply a definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#check-the-labels">Check the labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#check-a-classifier">Check a classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="_notebooks/00_quickstart.html#correct-a-full-corpus-estimate">Correct a full-corpus estimate</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#compare-keyword-against-definition">Compare: keyword against definition</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#label-apply-a-definition-with-an-llm">Label: apply a definition with an LLM</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#a-local-model">A local model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#a-hosted-model">A hosted model</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#what-is-saved">What is saved</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#check-can-the-labels-be-trusted">Check: can the labels be trusted?</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#agreement">Agreement</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#stability">Stability</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#accuracy">Accuracy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scale-up-estimate-a-full-corpus">Scale up: estimate a full corpus</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#using-another-model">Using another model</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="codebooks.html">Writing a Codebook</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#an-example">An example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#what-makes-one-work">What makes one work</a></li>
+<li class="toctree-l2"><a class="reference internal" href="codebooks.html#a-good-order-to-work-in">A good order to work in</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="pitfalls.html">Common Pitfalls</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-compare"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">compare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-label"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">label</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-agree"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">agree</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-stability"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">stability</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="cli.html#epitext-distill"><code class="docutils literal notranslate"><span class="pre">epitext</span> <span class="pre">distill</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="methods.html">Methods</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#prevalence">Prevalence</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#keyword-to-definition-ratio">Keyword to definition ratio</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#cohen-s-kappa">Cohen’s kappa</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#krippendorff-s-alpha">Krippendorff’s alpha</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#stability">Stability</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#accuracy">Accuracy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#classifier">Classifier</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#calibration">Calibration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="methods.html#corpus-prevalence">Corpus prevalence</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="validation.html">Validation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-labels-made-by-people">Against labels made by people</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#against-a-completed-study">Against a completed study</a></li>
+<li class="toctree-l2"><a class="reference internal" href="validation.html#correcting-a-biased-classifier">Correcting a biased classifier</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#prevalence">Prevalence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.prevalence"><code class="docutils literal notranslate"><span class="pre">prevalence()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.prevalence_ratio"><code class="docutils literal notranslate"><span class="pre">prevalence_ratio()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#labeling">Labeling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.OllamaRater"><code class="docutils literal notranslate"><span class="pre">OllamaRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.OpenAIRater"><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.label_texts"><code class="docutils literal notranslate"><span class="pre">label_texts()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#agreement-and-accuracy">Agreement and accuracy</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.kappa"><code class="docutils literal notranslate"><span class="pre">kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.pairwise_kappa"><code class="docutils literal notranslate"><span class="pre">pairwise_kappa()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.krippendorff_alpha"><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.stability"><code class="docutils literal notranslate"><span class="pre">stability()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.accuracy"><code class="docutils literal notranslate"><span class="pre">accuracy()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#classifier-and-calibration">Classifier and calibration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.distill"><code class="docutils literal notranslate"><span class="pre">distill()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.calibration_check"><code class="docutils literal notranslate"><span class="pre">calibration_check()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.calibration_by_group"><code class="docutils literal notranslate"><span class="pre">calibration_by_group()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="api.html#epitext.corpus_prevalence"><code class="docutils literal notranslate"><span class="pre">corpus_prevalence()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#adding-another-provider">Adding another provider</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">About epitext</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="contributors.html">Contributors/Maintainers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="acknowledgements.html">Acknowledgements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="citing.html">Citing epitext</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#version-0-0-0a2-2026-12-30">Version 0.0.0a2 (2026-12-30)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="changelog.html#version-0-0-0a1-2026-12-30">Version 0.0.0a1 (2026-12-30)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">epitext</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Usage Guide</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="usage-guide">
+<h1>Usage Guide<a class="headerlink" href="#usage-guide" title="Link to this heading"></a></h1>
+<section id="compare-keyword-against-definition">
+<h2>Compare: keyword against definition<a class="headerlink" href="#compare-keyword-against-definition" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">prevalence</span></code> returns the share of texts labeled 1 with a 95% interval.
+<code class="docutils literal notranslate"><span class="pre">prevalence_ratio</span></code> returns how many times higher the keyword rate is.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">prevalence</span><span class="p">,</span> <span class="n">prevalence_ratio</span>
+
+<span class="n">prevalence</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"keyword"</span><span class="p">])</span>
+<span class="n">prevalence</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"definition"</span><span class="p">])</span>
+<span class="n">prevalence_ratio</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"keyword"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"definition"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Both columns must hold only 0 and 1, for the same texts in the same order.
+Missing values raise an error, so a blank is never counted as a 0.</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>Use a <strong>random sample</strong> of the texts you want to describe. If some texts were
+picked because they looked like cases, leave them out of the rate.</p>
+</div>
+</section>
+<section id="label-apply-a-definition-with-an-llm">
+<h2>Label: apply a definition with an LLM<a class="headerlink" href="#label-apply-a-definition-with-an-llm" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">label_texts</span></code> sends each text to a model along with your codebook, and saves
+one row per text. <code class="docutils literal notranslate"><span class="pre">fields</span></code> names each label and the values it can take.</p>
+<section id="a-local-model">
+<h3>A local model<a class="headerlink" href="#a-local-model" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">OllamaRater</span><span class="p">,</span> <span class="n">label_texts</span>
+
+<span class="n">labels</span> <span class="o">=</span> <span class="n">label_texts</span><span class="p">(</span>
+    <span class="n">texts</span><span class="p">,</span>
+    <span class="n">OllamaRater</span><span class="p">(</span><span class="s2">"qwen3.5:9b"</span><span class="p">,</span> <span class="n">num_ctx</span><span class="o">=</span><span class="mi">16384</span><span class="p">),</span>
+    <span class="n">codebook</span><span class="o">=</span><span class="nb">open</span><span class="p">(</span><span class="s2">"codebook.md"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">(),</span>
+    <span class="n">fields</span><span class="o">=</span><span class="p">{</span><span class="s2">"stage"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"early"</span><span class="p">,</span> <span class="s2">"late"</span><span class="p">],</span> <span class="s2">"pain"</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]},</span>
+    <span class="n">output_file</span><span class="o">=</span><span class="s2">"labels.csv"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Texts stay on your computer. The temperature is 0 by default. A text that may
+not fit in the context window is refused with a message, so raise <code class="docutils literal notranslate"><span class="pre">num_ctx</span></code> if
+you see one.</p>
+</section>
+<section id="a-hosted-model">
+<h3>A hosted model<a class="headerlink" href="#a-hosted-model" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">OpenAIRater</span>
+
+<span class="n">rater</span> <span class="o">=</span> <span class="n">OpenAIRater</span><span class="p">(</span><span class="s2">"your-model"</span><span class="p">,</span> <span class="n">base_url</span><span class="o">=</span><span class="s2">"https://api.example.com/v1"</span><span class="p">,</span>
+                    <span class="n">api_key_env</span><span class="o">=</span><span class="s2">"MY_API_KEY"</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This works with any OpenAI-compatible API. The key is read from the environment
+variable you name and is never saved. Temperature is sent only if you set it,
+because some models reject it.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code class="docutils literal notranslate"><span class="pre">OpenAIRater</span></code> sends every text to <code class="docutils literal notranslate"><span class="pre">base_url</span></code>. Do not use it with patient
+data, or text you have no right to share, unless you have approval.</p>
+</div>
+</section>
+<section id="what-is-saved">
+<h3>What is saved<a class="headerlink" href="#what-is-saved" title="Link to this heading"></a></h3>
+<p>Each row holds the text’s id, its labels, and the model and settings that made
+them, including a fingerprint of the prompt.</p>
+<ul class="simple">
+<li><p>An interrupted run continues where it stopped when you run it again.</p></li>
+<li><p>Texts that failed are tried again on the next run.</p></li>
+<li><p>A file made with a different model, setting, codebook or set of fields is
+refused. One file always holds one rater.</p></li>
+<li><p>Labeling stops after 10 failures in a row, before a wrong setting can cost you
+money. Labels already made are kept.</p></li>
+</ul>
+</section>
+</section>
+<section id="check-can-the-labels-be-trusted">
+<h2>Check: can the labels be trusted?<a class="headerlink" href="#check-can-the-labels-be-trusted" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 40.0%" />
+<col style="width: 32.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Function</p></th>
+<th class="head"><p>Question</p></th>
+<th class="head"><p>Input</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kappa</span></code></p></td>
+<td><p>Do two raters agree?</p></td>
+<td><p>two columns</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pairwise_kappa</span></code></p></td>
+<td><p>Does every pair of raters agree?</p></td>
+<td><p>one column per rater</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">krippendorff_alpha</span></code></p></td>
+<td><p>Do all the raters agree, with gaps allowed?</p></td>
+<td><p>one column per rater</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stability</span></code></p></td>
+<td><p>Does one rater repeat its own labels?</p></td>
+<td><p>one column per run</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">accuracy</span></code></p></td>
+<td><p>Do the labels match a reference, such as experts?</p></td>
+<td><p>labels and reference</p></td>
+</tr>
+</tbody>
+</table>
+<section id="agreement">
+<h3>Agreement<a class="headerlink" href="#agreement" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">krippendorff_alpha</span><span class="p">,</span> <span class="n">pairwise_kappa</span>
+
+<span class="n">raters</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="s2">"rater_1"</span><span class="p">,</span> <span class="s2">"rater_2"</span><span class="p">,</span> <span class="s2">"rater_3"</span><span class="p">]]</span>
+<span class="n">pairwise_kappa</span><span class="p">(</span><span class="n">raters</span><span class="p">)</span>        <span class="c1"># one row per pair</span>
+<span class="n">krippendorff_alpha</span><span class="p">(</span><span class="n">raters</span><span class="p">)</span>    <span class="c1"># one score for all of them</span>
+</pre></div>
+</div>
+</section>
+<section id="stability">
+<h3>Stability<a class="headerlink" href="#stability" title="Link to this heading"></a></h3>
+<p>Label the same texts several times with the temperature above 0 and a different
+seed each time, then put the runs side by side:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">stability</span>
+
+<span class="n">stability</span><span class="p">(</span><span class="n">runs</span><span class="p">)</span>               <span class="c1"># DataFrame, one column per run</span>
+</pre></div>
+</div>
+<p>For a rare outcome, read this next to <code class="docutils literal notranslate"><span class="pre">krippendorff_alpha</span></code>. A model that
+answers 0 to everything is also perfectly stable.</p>
+</section>
+<section id="accuracy">
+<h3>Accuracy<a class="headerlink" href="#accuracy" title="Link to this heading"></a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">accuracy</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"llm"</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="s2">"expert"</span><span class="p">])</span>
+<span class="n">result</span><span class="o">.</span><span class="n">sensitivity</span><span class="o">.</span><span class="n">rate</span>       <span class="c1"># share of true cases the LLM found</span>
+<span class="n">result</span><span class="o">.</span><span class="n">specificity</span><span class="o">.</span><span class="n">rate</span>       <span class="c1"># share of non-cases it labeled 0</span>
+<span class="n">result</span><span class="o">.</span><span class="n">ppv</span><span class="o">.</span><span class="n">rate</span>               <span class="c1"># share of its 1s that are true cases</span>
+</pre></div>
+</div>
+<p>This is the strongest check, and it needs labels made by people.</p>
+</section>
+</section>
+<section id="scale-up-estimate-a-full-corpus">
+<h2>Scale up: estimate a full corpus<a class="headerlink" href="#scale-up-estimate-a-full-corpus" title="Link to this heading"></a></h2>
+<p>Labeling every text in a large corpus with an LLM can be slow or expensive.
+<code class="docutils literal notranslate"><span class="pre">distill</span></code> trains a small classifier on the labels you have, which can then
+score everything in seconds.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">epitext</span><span class="w"> </span><span class="kn">import</span> <span class="n">calibration_by_group</span><span class="p">,</span> <span class="n">corpus_prevalence</span><span class="p">,</span> <span class="n">distill</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">distill</span><span class="p">(</span><span class="n">labeled</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">labeled</span><span class="p">[</span><span class="s2">"pain"</span><span class="p">])</span>
+<span class="n">labeled</span><span class="p">[</span><span class="s2">"p"</span><span class="p">]</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">probabilities</span>      <span class="c1"># scored by a model that never saw the text</span>
+</pre></div>
+</div>
+<p>Check that its average probability matches the label rate, using only texts that
+are a random sample of the corpus:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">checked</span> <span class="o">=</span> <span class="n">labeled</span><span class="p">[</span><span class="n">labeled</span><span class="p">[</span><span class="s2">"stratum"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"random"</span><span class="p">]</span>
+<span class="n">calibration_by_group</span><span class="p">(</span><span class="n">checked</span><span class="p">[</span><span class="s2">"pain"</span><span class="p">],</span> <span class="n">checked</span><span class="p">[</span><span class="s2">"p"</span><span class="p">],</span> <span class="n">checked</span><span class="p">[</span><span class="s2">"source"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>Then score the corpus and correct for the error you measured:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">scores</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">predict_proba</span><span class="p">(</span><span class="n">corpus</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])[:,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="n">corpus_prevalence</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">checked</span><span class="p">[</span><span class="s2">"pain"</span><span class="p">],</span> <span class="n">checked</span><span class="p">[</span><span class="s2">"p"</span><span class="p">])</span>
+</pre></div>
+</div>
+<section id="using-another-model">
+<h3>Using another model<a class="headerlink" href="#using-another-model" title="Link to this heading"></a></h3>
+<p>Pass any scikit-learn classifier that takes raw text as <code class="docutils literal notranslate"><span class="pre">model</span></code>. For anything
+else, such as a fine-tuned transformer, skip <code class="docutils literal notranslate"><span class="pre">distill</span></code> and give its
+probabilities straight to <code class="docutils literal notranslate"><span class="pre">corpus_prevalence</span></code>. The probabilities for the
+labeled sample must come from a model that was not trained on those texts.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="_notebooks/00_quickstart.html" class="btn btn-neutral float-left" title="Quickstart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="codebooks.html" class="btn btn-neutral float-right" title="Writing a Codebook" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Leon Shpaner.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
